@@ -136,8 +136,12 @@ body[data-md-color-scheme="slate"] .md-nav--primary > .md-nav__title[for="__draw
     align-items: center;
     display: flex;
     gap: 0.65rem;
-    justify-content: center;
+    justify-content: flex-start;
     margin: 0;
+}
+
+.md-typeset .handbook-home-links-separator + h2 {
+    margin-top: 0;
 }
 
 .md-typeset .handbook-home-links-separator .handbook-hidden-link {

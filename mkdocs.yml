@@ -53,6 +53,7 @@ plugins:
             Platform Internals: Внутреннее устройство платформы
             Binder IPC and AIDL: Binder IPC и AIDL
             Core Android System Services: Основные системные службы Android
+            Gradle Shorts: 'Gradle: короткие ответы'
             Activity, Fragment & Lifecycle: Activity, Fragment & Lifecycle
             View System / XML UI: View System / XML UI
             Context & Resources: Context & Resources
@@ -187,6 +188,7 @@ nav:
           - Binder IPC and AIDL: android/binder-ipc-aidl.md
           - Core Android System Services: android/android-system-services.md
       - Gradle & Build System: android/gradle-build-system.md
+      - Gradle Shorts: shorts/gradle.md
       - Storage: android/storage.md
       - Performance & Memory: android/performance-memory.md
       - Android Canvas: android/canvas.md

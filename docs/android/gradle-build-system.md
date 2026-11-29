@@ -2,6 +2,8 @@
 
 Gradle is the build tool used by Android projects. It resolves dependencies, configures modules, selects and executes tasks, and produces test or distribution artifacts. The Android Gradle Plugin (AGP) adds Android-specific concepts such as manifests, resources, SDK levels, build variants, signing, lint, and APK/AAB packaging.
 
+**Compact reference:** [Gradle Shorts](../shorts/gradle.md)
+
 ## Gradle, AGP, and the build lifecycle
 
 Gradle is the general build engine; AGP is a plugin that teaches it how to build Android applications and libraries. Kotlin, KSP, serialization, and other plugins add their own tasks and configuration.

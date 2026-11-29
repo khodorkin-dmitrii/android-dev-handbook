@@ -21,6 +21,7 @@
 ## Сборка, производительность и память
 
 - [Gradle & Build System](gradle-build-system.md) - Gradle, Android Gradle Plugin, варианты сборки, конфигурации зависимостей, кеширование и воспроизводимость.
+- [Gradle: короткие ответы](../shorts/gradle.md) - краткие ответы о Gradle и системе сборки Android.
 - [Performance & Memory](performance-memory.md) - ANR, jank, allocations, утечки, профилирование, R8 и runtime-производительность.
 
 ## Графика и rendering

@@ -21,6 +21,7 @@ For a practical learning path, start with components and lifecycle, then continu
 ## Build, performance, and memory
 
 - [Gradle & Build System](gradle-build-system.md) - Gradle, Android Gradle Plugin, variants, dependency configurations, caching, and reproducibility.
+- [Gradle Shorts](../shorts/gradle.md) - compact answers about Gradle and the Android build system.
 - [Performance & Memory](performance-memory.md) - ANRs, jank, allocations, leaks, profiling, R8, and runtime performance.
 
 ## Graphics and rendering
