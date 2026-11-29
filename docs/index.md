@@ -55,7 +55,7 @@ A personal Android development handbook focused on practical engineering notes, 
 <div class="handbook-home-links-separator" role="navigation" aria-label="Handbook shortcuts">
   <a class="handbook-hidden-link" href="../en/pages-review-tracker/" aria-label="Pages Review Tracker">▤</a>
   <a class="handbook-hidden-link" href="shorts/" aria-label="Short answers">⚡︎</a>
-  <a class="handbook-hidden-link" href="engineering/system-design/system-design-shorts/" aria-label="System Design Shorts">⚡︎</a>
+  <a class="handbook-hidden-link" href="shorts/system-design/" aria-label="System Design Shorts">⚡︎</a>
   <a class="handbook-hidden-link" href="shorts/gradle/" aria-label="Gradle Shorts">⚡︎</a>
 </div>
 

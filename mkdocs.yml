@@ -53,7 +53,6 @@ plugins:
             Platform Internals: Внутреннее устройство платформы
             Binder IPC and AIDL: Binder IPC и AIDL
             Core Android System Services: Основные системные службы Android
-            Gradle Shorts: 'Gradle: короткие ответы'
             Activity, Fragment & Lifecycle: Activity, Fragment & Lifecycle
             View System / XML UI: View System / XML UI
             Context & Resources: Context & Resources
@@ -168,8 +167,12 @@ extra_javascript:
 
 not_in_nav: |
   pages-review-tracker.md
-  shorts.md
-  shorts.ru.md
+  shorts/index.md
+  shorts/index.ru.md
+  shorts/gradle.md
+  shorts/gradle.ru.md
+  shorts/system-design.md
+  shorts/system-design.ru.md
   audio-shorts.md
   audio-shorts.ru.md
   system-design-audio.md
@@ -188,7 +191,6 @@ nav:
           - Binder IPC and AIDL: android/binder-ipc-aidl.md
           - Core Android System Services: android/android-system-services.md
       - Gradle & Build System: android/gradle-build-system.md
-      - Gradle Shorts: shorts/gradle.md
       - Storage: android/storage.md
       - Performance & Memory: android/performance-memory.md
       - Android Canvas: android/canvas.md
@@ -294,7 +296,6 @@ nav:
       - Memory & Runtime Basics: engineering/memory-runtime-basics.md
       - System Design:
           - System Design Fundamentals: engineering/system-design/fundamentals.md
-          - System Design Shorts: engineering/system-design/system-design-shorts.md
           - Scalability & Capacity: engineering/system-design/scalability-capacity.md
           - Data Storage & Consistency: engineering/system-design/data-storage-consistency.md
           - Caching & Data Freshness: engineering/system-design/caching.md

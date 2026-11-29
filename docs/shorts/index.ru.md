@@ -3,6 +3,8 @@ hide:
   - navigation
 ---
 
+# Shorts
+
 ## Computer Science
 
 ### Назовите принципы ООП

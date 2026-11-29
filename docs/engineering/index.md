@@ -21,7 +21,7 @@ Start with code quality and reviews, then revisit OOP, SOLID, and patterns throu
 System Design follows complete data flows across mobile clients, APIs, services, storage, and workers.
 
 - [System Design Fundamentals](system-design/fundamentals.md) - requirements and design process.
-- [System Design Shorts](system-design/system-design-shorts.md) - quick concept reference.
+- [System Design Shorts](../shorts/system-design.md) - quick concept reference.
 - [Scalability & Capacity](system-design/scalability-capacity.md) - load and bottlenecks.
 - [Data Storage & Consistency](system-design/data-storage-consistency.md) - ownership and consistency.
 - [Caching & Data Freshness](system-design/caching.md) - stale data and invalidation.

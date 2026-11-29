@@ -3,6 +3,8 @@ hide:
   - navigation
 ---
 
+# System Design Shorts
+
 ## System Design Fundamentals
 
 ### What is system design?

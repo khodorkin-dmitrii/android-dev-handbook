@@ -3,6 +3,8 @@ hide:
   - navigation
 ---
 
+# Shorts
+
 ## Computer Science
 
 ### Name the principles of OOP

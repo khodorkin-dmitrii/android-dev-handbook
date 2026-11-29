@@ -55,8 +55,8 @@ LinkedIn: [linkedin.com/in/khodorkin-dmitrii](https://www.linkedin.com/in/dmitri
 <div class="handbook-home-links-separator" role="navigation" aria-label="Быстрые ссылки Handbook">
   <a class="handbook-hidden-link" href="../en/pages-review-tracker/" aria-label="Pages Review Tracker">▤</a>
   <a class="handbook-hidden-link" href="shorts/" aria-label="Короткие ответы">⚡︎</a>
-  <a class="handbook-hidden-link" href="engineering/system-design/system-design-shorts/" aria-label="System Design Shorts">⚡︎</a>
-  <a class="handbook-hidden-link" href="shorts/gradle/" aria-label="Gradle: короткие ответы">⚡︎</a>
+  <a class="handbook-hidden-link" href="shorts/system-design/" aria-label="System Design Shorts">⚡︎</a>
+  <a class="handbook-hidden-link" href="shorts/gradle/" aria-label="Gradle Shorts">⚡︎</a>
 </div>
 
 <!-- BEGIN GENERATED HANDBOOK STATS -->

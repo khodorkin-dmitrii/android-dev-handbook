@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Gradle Shorts
 
 Short answers to common Gradle and Android build-system interview questions. For a more complete explanation, see [Gradle & Build System](../android/gradle-build-system.md).

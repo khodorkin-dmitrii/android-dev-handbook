@@ -21,7 +21,7 @@
 System Design рассматривает полные потоки данных через мобильный клиент, API, сервисы, хранилища и workers.
 
 - [Основы System Design](system-design/fundamentals.ru.md) - требования и процесс проектирования.
-- [System Design Shorts](system-design/system-design-shorts.ru.md) - краткий справочник.
+- [System Design Shorts](../shorts/system-design.md) - краткий справочник.
 - [Масштабирование и capacity](system-design/scalability-capacity.ru.md) - нагрузка и узкие места.
 - [Хранение и согласованность](system-design/data-storage-consistency.ru.md) - владение данными и consistency.
 - [Кеширование и актуальность](system-design/caching.ru.md) - устаревшие данные и invalidation.

@@ -9,7 +9,7 @@ System design: Mobile client -> APIs -> services -> databases / caches / queues 
 
 Этот раздел рассматривает system design с позиции senior mobile engineer. Мобильное приложение является одним из участников распределённой системы, поэтому важны контракты, владение данными, синхронизация, совместимость, поведение при сбоях и то, что увидит пользователь при нестабильной сети или после завершения процесса.
 
-**Краткий справочник:** [System Design Shorts](system-design-shorts.ru.md)
+**Краткий справочник:** [System Design Shorts](../../shorts/system-design.md)
 
 ## Требования и границы системы
 

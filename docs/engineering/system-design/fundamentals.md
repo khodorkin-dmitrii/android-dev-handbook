@@ -9,7 +9,7 @@ System design: Mobile client -> APIs -> services -> databases / caches / queues 
 
 This section approaches system design from a senior mobile engineer's perspective. The mobile app is one participant in a distributed system, so the important questions include contracts, data ownership, synchronization, compatibility, failure behavior, and what the user sees on an unreliable network or after the process is killed.
 
-**Compact reference:** [System Design Shorts](system-design-shorts.md)
+**Compact reference:** [System Design Shorts](../../shorts/system-design.md)
 
 ## Requirements and system boundaries
 
