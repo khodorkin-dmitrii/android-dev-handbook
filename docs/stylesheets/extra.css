@@ -132,6 +132,29 @@ body[data-md-color-scheme="slate"] .md-nav--primary > .md-nav__title[for="__draw
     outline-offset: 0.15rem;
 }
 
+.md-typeset .handbook-home-links-separator {
+    align-items: center;
+    display: flex;
+    gap: 0.65rem;
+    justify-content: center;
+    margin: 0;
+}
+
+.md-typeset .handbook-home-links-separator .handbook-hidden-link {
+    align-items: center;
+    display: inline-flex;
+    font-size: 1.25rem;
+    justify-content: center;
+    line-height: 1;
+    padding: 0.15rem;
+    transition: color 120ms ease, transform 120ms ease;
+}
+
+.md-typeset .handbook-home-links-separator .handbook-hidden-link:hover {
+    color: var(--md-accent-fg-color);
+    transform: translateY(-0.05rem);
+}
+
 /* Keep Material's desktop navigation layout until the content reaches tablet width.
  *
  * Material normally moves top tabs and the primary sidebar into the drawer below

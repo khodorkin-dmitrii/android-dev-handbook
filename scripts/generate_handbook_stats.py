@@ -149,32 +149,14 @@ def render_stats_block(
     language: str,
     has_missing: bool,
 ) -> str:
-    tracker_link = (
-        '<a class="handbook-hidden-link" href="../en/pages-review-tracker/" '
-        'aria-label="Pages Review Tracker">▤</a>'
-    )
     if language == "ru":
-        shorts_label = "Короткие ответы"
         last_updated = "_Последнее обновление: {{LAST_UPDATED}}_"
     else:
-        shorts_label = "Short answers"
         last_updated = "_Last updated: {{LAST_UPDATED}}_"
-    shorts_link = (
-        f'<a class="handbook-hidden-link" href="shorts/" '
-        f'aria-label="{shorts_label}">⚡︎</a>'
-    )
-    system_design_shorts_link = (
-        '<a class="handbook-hidden-link" '
-        'href="engineering/system-design/system-design-shorts/" '
-        'aria-label="System Design Shorts">⚡︎</a>'
-    )
 
     return "\n".join(
         [
-            (
-                f"## Handbook stats  {tracker_link}  {shorts_link}  "
-                f"{system_design_shorts_link}"
-            ),
+            "## Handbook stats",
             "",
             last_updated,
             "",
