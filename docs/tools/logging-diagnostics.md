@@ -58,7 +58,7 @@ Debug builds are not automatically safe. QA devices can contain production-like 
 
 **Practical rule:** decide whether a field is allowed at event creation, then apply central redaction again at the output boundary.
 
-## See also
+## See also { data-search-exclude }
 
 * [Crash Reporting and Production Monitoring](crash-monitoring.md)
 * [QA-Friendly Debug Builds](qa-debug-builds.md)

@@ -112,6 +112,6 @@ class UserRepository : BaseRepository() {
 
 This makes extension points explicit and reduces accidental changes to inherited behavior.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [`lateinit` vs `lazy`](lateinit-lazy.md)

@@ -149,7 +149,7 @@ Use metrics to start investigation and compare change over time. Combine them wi
 - Applying a code smell mechanically without considering context.
 - Rewriting stable code only because a newer pattern exists.
 
-## See also
+## See also { data-search-exclude }
 
 - [Code Review](code-review.md)
 - [Architecture Basics](../architecture/basics.md)

@@ -131,14 +131,14 @@ Kotlin `data class` формирует `equals()`, `hashCode()`, `toString()`, `
 
 Ни одна модель не гарантирует глубокую неизменяемость. Kotlin `copy()` создаёт поверхностную копию: вложенные изменяемые объекты остаются общими. Data-класс Kotlin автоматически не становится JVM record.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Основы Kotlin](basics.md)
 - [Классы и типы](classes-and-types.md)
 - [Коллекции](collections.md)
 - [Функции](functions.md)
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Calling Java from Kotlin](https://kotlinlang.org/docs/java-interop.html)
 - [Calling Kotlin from Java](https://kotlinlang.org/docs/java-to-kotlin-interop.html)

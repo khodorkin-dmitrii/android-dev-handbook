@@ -55,7 +55,7 @@ A small application may need Logcat, Profiler, and crash reporting. A larger pro
 * [Crash Reporting and Production Monitoring](crash-monitoring.md)
 * [QA-Friendly Debug Builds](qa-debug-builds.md)
 
-## See also
+## See also { data-search-exclude }
 
 * [Testing Strategy](../testing/strategy.md)
 * [Performance & Memory](../android/performance-memory.md)

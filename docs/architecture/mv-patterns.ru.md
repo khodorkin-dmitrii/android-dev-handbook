@@ -111,7 +111,7 @@ fun onRetry() {
 
 Долговечные результаты следует представлять как state. Для действительно одноразовых UI effects нужно осознанно выбрать delivery semantics, потому что неактивный UI может пропустить событие в памяти. Обработка navigation, snackbar и похожих эффектов должна соответствовать общей политике проекта по UI state.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Architecture Basics](basics.ru.md)
 - [UI State Architecture](ui-state.ru.md)

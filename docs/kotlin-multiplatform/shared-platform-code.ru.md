@@ -59,7 +59,7 @@ actual fun platformName(): String = "iOS"
 
 См. [Структура проекта и source sets](project-structure.md) и [Внедрение KMP и компромиссы](adoption-tradeoffs.md).
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Использование платформенных API](https://kotlinlang.org/docs/multiplatform/multiplatform-connect-to-apis.html)
 - [Объявления expect и actual](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html)

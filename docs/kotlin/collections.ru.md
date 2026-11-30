@@ -64,14 +64,14 @@ val totalAge = users.fold(0) { total, user -> total + user.age }
 - Не используйте изменяемые объекты как элементы set или ключи map, если могут измениться поля, участвующие в `equals()` или `hashCode()`.
 - Предпочитайте операции, ясно выражающие намерение, но используйте цикл, если он понятнее или позволяет избежать лишних выделений памяти в критичном коде.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Основы Kotlin](basics.ru.md)
 - [Функции](functions.ru.md)
 - [Обобщения](generics.ru.md)
 - [Архитектура состояния UI](../architecture/ui-state.ru.md)
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Обзор коллекций Kotlin](https://kotlinlang.org/docs/collections-overview.html)
 - [Обзор операций над коллекциями](https://kotlinlang.org/docs/collection-operations.html)

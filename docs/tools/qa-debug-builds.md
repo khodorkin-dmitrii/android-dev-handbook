@@ -65,7 +65,7 @@ Keep privileged controls out of the release artifact: verify the packaged varian
 
 Review the available evidence and actions with QA, mobile, backend, security, and privacy teams. Expose what shortens a real investigation.
 
-## See also
+## See also { data-search-exclude }
 
 * [In-App Debug Menus](in-app-debug-menus.md)
 * [Network Inspection](network-inspection.md)

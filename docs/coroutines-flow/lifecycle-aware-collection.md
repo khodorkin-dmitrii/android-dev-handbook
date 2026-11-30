@@ -81,7 +81,7 @@ LaunchedEffect(viewModel, lifecycleOwner) {
 
 Lifecycle-aware collection does not guarantee event delivery. A `SharedFlow` with `replay = 0` drops emissions when no collector is active, while replaying an effect can execute it again after recreation. Keep critical outcomes in durable UI state and define loss, buffering and consumption semantics explicitly for transient effects.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [StateFlow & SharedFlow](stateflow-sharedflow.md)
 - [Coroutine Scopes & Cancellation](scopes-cancellation.md)

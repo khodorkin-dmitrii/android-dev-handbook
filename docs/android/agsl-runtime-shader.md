@@ -245,7 +245,7 @@ Do not choose AGSL when standard Compose animations, `Brush`, `graphicsLayer`, `
 
 **In short:** AGSL is useful when a programmable per-fragment effect is genuinely needed but a complete graphics engine would be excessive.
 
-## See also
+## See also { data-search-exclude }
 
 - [Android Canvas](canvas.md)
 - [OpenGL ES](opengl-es.md)
@@ -253,7 +253,7 @@ Do not choose AGSL when standard Compose animations, `Brush`, `graphicsLayer`, `
 - [2D and 3D Rendering](2d-3d-rendering.md)
 - [Compose Performance](../compose/performance.md)
 
-## Official resources
+## Official resources { data-search-exclude }
 
 - [Android Graphics Shading Language](https://developer.android.com/develop/ui/views/graphics/agsl)
 - [Using AGSL in your Android app](https://developer.android.com/develop/ui/views/graphics/agsl/using-agsl)

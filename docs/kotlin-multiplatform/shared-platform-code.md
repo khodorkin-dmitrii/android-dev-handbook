@@ -59,7 +59,7 @@ The compiler requires a matching `actual` declaration for every target; an inter
 
 See [Project Structure and Source Sets](project-structure.md) for placement and [KMP Adoption and Trade-offs](adoption-tradeoffs.md) for choosing the scope of sharing.
 
-## References
+## References { data-search-exclude }
 
 - [Use platform-specific APIs](https://kotlinlang.org/docs/multiplatform/multiplatform-connect-to-apis.html)
 - [Expected and actual declarations](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html)

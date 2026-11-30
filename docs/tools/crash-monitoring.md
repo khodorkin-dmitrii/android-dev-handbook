@@ -39,7 +39,7 @@ Never send tokens, passwords, payment data, raw request bodies, or unrestricted 
 
 Use a defined denominator and comparable release windows when interpreting crash-free users or sessions; event counts alone do not show impact.
 
-## See also
+## See also { data-search-exclude }
 
 * [Performance & Memory](../android/performance-memory.md) - ANR fundamentals
 * [Logging and Diagnostic Data](logging-diagnostics.md)

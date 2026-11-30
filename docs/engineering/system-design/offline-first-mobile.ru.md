@@ -112,7 +112,7 @@ Sync engine должен предоставлять observability для чис�
 
 Те же принципы можно применить к будущим примерам: Real-time Chat, Live Location Tracking, Push Notification System, Media Upload & Processing, File Synchronization и Analytics Event Pipeline.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Основы System Design](fundamentals.ru.md)
 - [Data Storage & Consistency](data-storage-consistency.ru.md)

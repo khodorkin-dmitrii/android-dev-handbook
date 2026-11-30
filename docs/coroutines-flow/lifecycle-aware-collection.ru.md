@@ -81,7 +81,7 @@ LaunchedEffect(viewModel, lifecycleOwner) {
 
 Lifecycle-aware collection не гарантирует доставку событий. `SharedFlow` с `replay = 0` теряет emission, когда активного collector нет, а replay эффекта может повторно выполнить его после пересоздания UI. Храните критически важный результат в устойчивом UI state, а для временных effects явно определяйте правила потери, буферизации и потребления.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [StateFlow & SharedFlow](stateflow-sharedflow.ru.md)
 - [Coroutine Scopes & Cancellation](scopes-cancellation.ru.md)

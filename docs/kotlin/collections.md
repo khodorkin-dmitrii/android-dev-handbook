@@ -64,14 +64,14 @@ Collection pipelines are eager and can create intermediate collections. `asSeque
 - Do not use mutable objects as set elements or map keys if fields involved in `equals()` or `hashCode()` can change.
 - Prefer operations that communicate intent, but use a loop when it is clearer or avoids unnecessary allocations in a hot path.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Kotlin Basics](basics.md)
 - [Functions](functions.md)
 - [Generics](generics.md)
 - [UI State Architecture](../architecture/ui-state.md)
 
-## References
+## References { data-search-exclude }
 
 - [Kotlin collections overview](https://kotlinlang.org/docs/collections-overview.html)
 - [Collection operations overview](https://kotlinlang.org/docs/collection-operations.html)

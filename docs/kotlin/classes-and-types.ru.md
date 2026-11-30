@@ -109,13 +109,13 @@ value class UserId(val value: String)
 
 Компилятор может использовать исходное значение без обёртки, но при работе с обобщениями, интерфейсами и nullable-типами возможен boxing. Нельзя обещать отсутствие выделений памяти во всех случаях. Value class не имеет ссылочной идентичности; `===` запрещён. Для публичных API также важны преобразование имён функций на JVM и ограничения вызова из Java.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Основы Kotlin](basics.ru.md)
 - [Kotlin vs Java](kotlin-vs-java.ru.md)
 - [Архитектура состояния UI](../architecture/ui-state.ru.md)
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Kotlin: Data classes](https://kotlinlang.org/docs/data-classes.html)
 - [Kotlin: Sealed classes and interfaces](https://kotlinlang.org/docs/sealed-classes.html)

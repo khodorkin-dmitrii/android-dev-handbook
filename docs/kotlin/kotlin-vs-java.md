@@ -131,14 +131,14 @@ A Java POJO typically needs manual or generated value methods. A Java record has
 
 Neither model guarantees deep immutability. Kotlin `copy()` is shallow, so nested mutable objects remain shared. A Kotlin data class is not automatically a JVM record.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Kotlin Basics](basics.md)
 - [Classes & Types](classes-and-types.md)
 - [Collections](collections.md)
 - [Functions](functions.md)
 
-## References
+## References { data-search-exclude }
 
 - [Calling Java from Kotlin](https://kotlinlang.org/docs/java-interop.html)
 - [Calling Kotlin from Java](https://kotlinlang.org/docs/java-to-kotlin-interop.html)

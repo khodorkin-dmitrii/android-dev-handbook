@@ -149,7 +149,7 @@ State should change from user events, effects, ViewModel, or another explicit st
 - Adding `remember`, `derivedStateOf` or stability annotations without a measured reason.
 - Optimizing composition while the real problem is layout, drawing, image loading or main-thread work.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Compose Layouts & Containers](layouts.md)
 - [State & Recomposition](state-recomposition.md)

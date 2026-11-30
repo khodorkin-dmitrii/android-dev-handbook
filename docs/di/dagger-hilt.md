@@ -148,7 +148,7 @@ Common causes include:
 - a scoped binding depends on an object from a shorter-lived component;
 - a Gradle module containing bindings is not in the application's transitive dependency graph.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [DI Basics](basics.md)
 - [Koin](koin.md)

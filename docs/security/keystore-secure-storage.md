@@ -212,7 +212,7 @@ Any convenience wrapper or third-party library still leaves the application resp
 
 This is guidance, not a universal policy. Data sensitivity, offline requirements, account model, supported Android versions, and recovery expectations determine the final design.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Android Security Basics](index.md)
 - [OAuth 2.0, PKCE and Token Management](oauth-pkce-token-management.md)

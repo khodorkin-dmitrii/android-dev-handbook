@@ -30,7 +30,7 @@ Jetpack Compose — декларативный UI toolkit для Android. Compos
 
 Выбор зависит от требований продукта, платформенного UX, навыков команды и стоимости интеграции. Подробнее — в статье [«Архитектура и стратегии UI»](architecture-ui.md).
 
-## Источники
+## Источники { data-search-exclude }
 
 - [JetBrains: обновление названия Kotlin Multiplatform](https://blog.jetbrains.com/kotlin/2023/07/update-on-the-name-of-kotlin-multiplatform/)
 - [Compose Multiplatform и Jetpack Compose](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-and-jetpack-compose.html)

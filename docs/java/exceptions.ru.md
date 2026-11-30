@@ -65,13 +65,13 @@ throw new DataLoadException("Unable to read user profile", exception);
 
 В Android неперехваченное исключение в главном потоке обычно завершает процесс приложения. Обрабатывайте ожидаемые ошибки на подходящей границе, при необходимости преобразуйте их в состояние UI и сохраняйте исходную причину для диагностики.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Java Core](core.md)
 - [Java Concurrency](concurrency.md)
 - [Корутины: области жизни и отмена](../coroutines-flow/scopes-cancellation.md)
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Java Language Specification: Exceptions](https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html)
 - [`Throwable`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html)

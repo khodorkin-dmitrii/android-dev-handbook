@@ -90,7 +90,7 @@ An application-scoped object must not retain an `Activity`, `Fragment` or `View`
 
 The practical default is constructor injection plus unscoped objects. Add the narrowest scope that matches a real sharing requirement.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Dagger / Hilt](dagger-hilt.md)
 - [Koin](koin.md)

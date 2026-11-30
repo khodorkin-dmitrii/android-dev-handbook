@@ -107,7 +107,7 @@ The decision should name the attacker, protected asset, acceptable availability 
 
 Standard platform TLS is often preferable for ordinary application risk, third-party or CDN-managed infrastructure, teams that cannot coordinate certificate rotation, and products where the outage risk exceeds the additional trust reduction. Correct chain validation, hostname verification, cleartext blocking, dependency maintenance, and backend authorization remain a strong baseline.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [HTTPS, TLS and Certificates](https-tls-certificates.md)
 - [Android Security Basics](index.md)

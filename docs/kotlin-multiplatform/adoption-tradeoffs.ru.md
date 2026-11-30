@@ -50,7 +50,7 @@ KMP может быть неоправдан, если переиспользо�
 
 Выбирайте KMP, когда подтверждённая польза для продукта и сопровождения оправдывает технические и организационные издержки. Процент общего кода сам по себе не показывает успех.
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Документация Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/)
 - [Быстрый старт Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/quickstart.html)

@@ -461,7 +461,7 @@ Navigation 3 работает только с Compose. Актуальное ру
 
 Для нового Compose-first приложения сначала оцените Navigation 3, если библиотека поддерживает нужные сценарии. Стабильное приложение с Navigation 2 не требует миграции только потому, что существует более новая библиотека.
 
-## См. также
+## См. также { data-search-exclude }
 
 * [State & Recomposition](state-recomposition.md)
 * [Side Effects](side-effects.md)
@@ -470,7 +470,7 @@ Navigation 3 работает только с Compose. Актуальное ру
 * [Lifecycle-aware Collection](../coroutines-flow/lifecycle-aware-collection.md)
 * [Compose Testing](testing.md)
 
-## Дополнительные материалы
+## Дополнительные материалы { data-search-exclude }
 
 * [Navigation 3 overview](https://developer.android.com/guide/navigation/navigation-3)
 * [Navigation 3 basics](https://developer.android.com/guide/navigation/navigation-3/basics)

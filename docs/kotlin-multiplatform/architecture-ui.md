@@ -35,7 +35,7 @@ Choose using product parity, platform-specific UX, team ownership, release caden
 
 See [Shared vs Platform-Specific Code](shared-platform-code.md), [MV Patterns](../architecture/mv-patterns.md), [UI State](../architecture/ui-state.md), [StateFlow & SharedFlow](../coroutines-flow/stateflow-sharedflow.md), and [Dependency Injection](../di/index.md).
 
-## References
+## References { data-search-exclude }
 
 - [AndroidX ViewModel for KMP](https://developer.android.com/kotlin/multiplatform/viewmodel)
 - [Android KMP guidance](https://developer.android.com/kotlin/multiplatform)

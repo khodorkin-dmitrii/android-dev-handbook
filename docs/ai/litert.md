@@ -198,7 +198,7 @@ Floating-point output can vary slightly across accelerators. Use appropriate tol
 - Testing quality on only a few developer-selected examples.
 - Ignoring download failure, disk pressure, rollback, compatibility, or integrity.
 
-## See also
+## See also { data-search-exclude }
 
 - [AI on Android](overview.md)
 - [ML Kit](ml-kit.md)

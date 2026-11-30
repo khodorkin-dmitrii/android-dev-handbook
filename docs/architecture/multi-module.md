@@ -136,7 +136,7 @@ More modules can improve incremental compilation, parallel execution and build-c
 
 As the project grows, use convention plugins, version catalogs and consistent module templates to avoid copying Gradle configuration across every `build.gradle.kts`.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Architecture Basics](basics.md)
 - [MV* Patterns](mv-patterns.md)

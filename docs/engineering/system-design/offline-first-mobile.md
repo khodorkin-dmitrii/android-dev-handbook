@@ -112,7 +112,7 @@ The sync engine should expose observability for pending count, oldest mutation a
 
 Future examples can apply the same reasoning to Real-time Chat, Live Location Tracking, a Push Notification System, Media Upload & Processing, File Synchronization, and an Analytics Event Pipeline.
 
-## See also
+## See also { data-search-exclude }
 
 - [System Design Fundamentals](fundamentals.md)
 - [Data Storage & Consistency](data-storage-consistency.md)

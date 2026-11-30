@@ -52,7 +52,7 @@ DataStore хранит небольшие постоянные значения 
 
 Выбор API подробнее описан в [руководстве по хранению данных Android](https://developer.android.com/training/data-storage); хранение криптографических ключей - в [руководстве по Android Keystore](https://developer.android.com/privacy-and-security/keystore).
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Data Storage & Consistency](../engineering/system-design/data-storage-consistency.ru.md)
 - [Offline-First Mobile Application](../engineering/system-design/offline-first-mobile.ru.md)

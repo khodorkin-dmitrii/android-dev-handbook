@@ -27,7 +27,7 @@ Baseline Profiles identify critical code paths for ahead-of-time compilation by 
 
 Generate a profile from representative user journeys, package it with the app, and compare benchmarks with and without it under the same compilation and device conditions. Keep the generated profile current as those journeys change.
 
-## See also
+## See also { data-search-exclude }
 
 * [Performance & Memory](../android/performance-memory.md)
 * [Compose Performance](../compose/performance.md)

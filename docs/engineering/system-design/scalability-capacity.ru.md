@@ -100,7 +100,7 @@ Autoscaling реагирует с задержкой: метрики должн�
 
 Capacity балансирует reliability и стоимость. Многим продуктам достаточно простой системы с измеренным запасом. Масштабируйте, когда это подтверждают требования и наблюдения.
 
-## См. также
+## См. также { data-search-exclude }
 
 1. [Основы System Design](fundamentals.ru.md)
 2. [Data Storage & Consistency](data-storage-consistency.ru.md)

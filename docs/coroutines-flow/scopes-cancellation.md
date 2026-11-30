@@ -265,7 +265,7 @@ val config = withTimeoutOrNull(10_000) {
 - Add cancellation checks to CPU-heavy loops.
 - Keep cleanup small and explicit.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Coroutines Basics](basics.md)
 - [Flow Basics](flow-basics.md)

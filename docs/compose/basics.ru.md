@@ -110,7 +110,7 @@ Drawing - фаза отрисовки. Здесь Compose рисует уже и
 
 **Коротко:** rendering pipeline в Jetpack Compose состоит из трёх основных фаз: Composition, Layout и Drawing. Изменение state может перезапустить одну или несколько фаз в зависимости от того, где этот state читается.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Layouts и контейнеры Compose](layouts.md)
 - [State & Recomposition](state-recomposition.md)

@@ -119,7 +119,7 @@ Style - переиспользуемый набор атрибутов для к
 
 Диапазоны spans задаются индексами, поэтому нельзя хардкодить offsets в расчёте на конкретный перевод. Диапазоны следует определять по локализованному содержимому или использовать аннотированные resources. Для `ClickableSpan` также нужен подходящий `movementMethod`, например `LinkMovementMethod`, и корректное accessibility-поведение.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [`lateinit` и `lazy`](../kotlin/lateinit-lazy.md)
 - [Activity, Fragment & Lifecycle](activity-fragment-lifecycle.md)

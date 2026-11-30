@@ -64,7 +64,7 @@ class UserRepository(private val api: LegacyApi) {
 
 `await()` приостанавливает корутину без блокировки и освобождает подписку при отмене ожидающей корутины. Освобождение подписки останавливает работу источника только при поддержке отмены самим источником. Адаптер не переносит блокирующую работу при подписке в фоновый поток: сохраните подходящие Rx scheduler или явно переключите контекст для блокирующей работы. Не превращайте отмену корутины в обычную ошибку.
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Domain layer в Android](https://developer.android.com/topic/architecture/domain-layer)
 - [Compose внутри Views](https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/compose-in-views)

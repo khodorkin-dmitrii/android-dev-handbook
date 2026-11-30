@@ -116,7 +116,7 @@ fun LocationClient.locations(): Flow<Location> = callbackFlow {
 
 Критичные результаты и данные, которые нельзя потерять, обычно следует сводить к восстанавливаемому `UiState`. Для некритичных transient effects можно использовать отдельный stream на основе `Channel` или `SharedFlow`, если его owner, buffering, lifecycle и delivery semantics определены явно.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Flow Basics](flow-basics.md)
 - [StateFlow & SharedFlow](stateflow-sharedflow.md)

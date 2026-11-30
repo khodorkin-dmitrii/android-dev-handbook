@@ -110,7 +110,7 @@ private val notificationManager by lazy {
 
 Там, где фреймворк и архитектура это позволяют, зависимости обычно лучше передавать через внедрение через конструктор. Field injection с `lateinit` не должен заменять явный контракт зависимости только ради отказа от параметров конструктора.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Объявления `object` и companion objects](classes-and-types.md)
 - [ViewBinding и DataBinding](../android/view-system-xml-ui.md#viewbinding-vs-databinding)

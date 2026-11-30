@@ -64,7 +64,7 @@ class UserRepository(private val api: LegacyApi) {
 
 `await()` suspends without blocking and disposes the subscription when the waiting coroutine is cancelled. Disposal only stops underlying work if the source supports it. The adapter does not move blocking subscription work to a background thread: preserve appropriate Rx scheduling or dispatch blocking work explicitly. Do not swallow coroutine cancellation as a normal error.
 
-## References
+## References { data-search-exclude }
 
 - [Android domain layer](https://developer.android.com/topic/architecture/domain-layer)
 - [Compose in Views](https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/compose-in-views)

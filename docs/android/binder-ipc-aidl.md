@@ -106,13 +106,13 @@ Application developers can use AIDL directly between their own processes or betw
 
 Stable AIDL adds compatibility tracking and versioning for platform components that can be updated separately, including some APEX and HAL boundaries. It solves a platform integration problem and imposes stricter interface rules. An application-level AIDL service normally does not need to adopt the Stable AIDL build workflow, but its contract must still remain compatible with independently updated clients.
 
-## See also
+## See also { data-search-exclude }
 
 - [Android Components - Bound Service](components.md#bound-service)
 - [Core Android System Services](android-system-services.md)
 - [Performance & Memory - ANR](performance-memory.md#anr)
 
-## Further reading
+## Further reading { data-search-exclude }
 
 - [Binder overview - Android Open Source Project](https://source.android.com/docs/core/architecture/ipc/binder-overview)
 - [AIDL overview - Android Open Source Project](https://source.android.com/docs/core/architecture/aidl)

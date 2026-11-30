@@ -30,7 +30,7 @@ For Fragment view binding, clear the stored reference in `onDestroyView()`; the 
 
 Do not use `WeakReference` as a routine fix: it can mask incorrect ownership and make values disappear unexpectedly. Correct the lifecycle boundary instead.
 
-## See also
+## See also { data-search-exclude }
 
 * [Performance & Memory](../android/performance-memory.md)
 * [Activity, Fragment & Lifecycle](../android/activity-fragment-lifecycle.md)

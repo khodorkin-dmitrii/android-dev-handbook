@@ -125,7 +125,7 @@ public final class MySingleton {
 
 Статический экземпляр принадлежит конкретному загруженному классу и не является общим для всех процессов приложения. После смерти Android-процесса его состояние теряется. Не удерживай Activity или View в долгоживущих объектах; внедрение зависимостей помогает явно задать владельца и упростить замену в тестах. См. [DI Basics](../di/basics.md).
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Контракты Object](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html)
 - [Стирание типов](https://docs.oracle.com/javase/tutorial/java/generics/erasure.html)

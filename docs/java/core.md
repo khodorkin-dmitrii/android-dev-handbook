@@ -125,7 +125,7 @@ This creates the instance during class initialization, not necessarily at app st
 
 The static instance belongs to that loaded class, not all application processes. Android process death loses its state. Avoid retaining Activity or View references in long-lived objects; dependency injection can make ownership and test substitution clearer. See [DI Basics](../di/basics.md).
 
-## References
+## References { data-search-exclude }
 
 - [Object contracts](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html)
 - [Type erasure](https://docs.oracle.com/javase/tutorial/java/generics/erasure.html)

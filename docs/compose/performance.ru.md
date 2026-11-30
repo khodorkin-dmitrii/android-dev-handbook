@@ -149,7 +149,7 @@ State должен меняться из user events, effects, ViewModel или 
 - Добавлять `remember`, `derivedStateOf` или stability annotations без измеренной причины.
 - Оптимизировать composition, когда реальная проблема в layout, drawing, image loading или main-thread work.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Layouts и контейнеры Compose](layouts.md)
 - [State & Recomposition](state-recomposition.md)

@@ -100,7 +100,7 @@ Scale the constrained resource, then validate the next constraint. Possible acti
 
 Capacity balances reliability and cost. Many products are served well by a simple system with measured headroom. Scale when requirements and evidence justify it.
 
-## See also
+## See also { data-search-exclude }
 
 1. [System Design Fundamentals](fundamentals.md)
 2. [Data Storage & Consistency](data-storage-consistency.md)

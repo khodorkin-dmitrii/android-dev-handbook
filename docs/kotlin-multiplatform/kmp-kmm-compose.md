@@ -30,7 +30,7 @@ Check [platform stability](https://kotlinlang.org/docs/multiplatform/supported-p
 
 Choose based on product requirements, platform UX, team skills, and integration cost. See [Architecture and UI Strategies](architecture-ui.md) for the trade-offs.
 
-## References
+## References { data-search-exclude }
 
 - [JetBrains: Kotlin Multiplatform naming update](https://blog.jetbrains.com/kotlin/2023/07/update-on-the-name-of-kotlin-multiplatform/)
 - [Compose Multiplatform and Jetpack Compose](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-and-jetpack-compose.html)

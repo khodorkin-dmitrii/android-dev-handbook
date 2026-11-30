@@ -88,7 +88,7 @@ UML задаёт стандартизированную нотацию для se
 - Видны ли критические async boundaries, timeouts или failure paths?
 - Соответствует ли уровень детализации вопросу?
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Основы System Design](fundamentals.ru.md)
 - [Async Processing & Messaging](async-messaging.ru.md)

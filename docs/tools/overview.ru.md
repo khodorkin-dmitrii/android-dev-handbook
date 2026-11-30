@@ -55,7 +55,7 @@ Android tooling полезен, когда выбор начинается с и
 * [Crash Reporting and Production Monitoring](crash-monitoring.md)
 * [QA-Friendly Debug Builds](qa-debug-builds.md)
 
-## См. также
+## См. также { data-search-exclude }
 
 * [Testing Strategy](../testing/strategy.md)
 * [Performance & Memory](../android/performance-memory.md)

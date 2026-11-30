@@ -76,14 +76,14 @@ These boundaries turn platform-looking symptoms into more focused debugging ques
 
 `dumpsys` exposes snapshots of this state. `dumpsys activity` helps inspect processes and component records; on current releases, activity/task information may also be surfaced through activity/task-related dumps. `dumpsys package` shows package, component and resolution data. `dumpsys window` helps with displays, windows and focus, while `dumpsys input` helps with devices and dispatch state. Output is version-dependent, so use it to test a concrete hypothesis rather than treating one field layout as a stable API.
 
-## See also
+## See also { data-search-exclude }
 
 - [Binder IPC and AIDL](binder-ipc-aidl.md)
 - [Activity, Fragment & Lifecycle](activity-fragment-lifecycle.md)
 - [Android Components](components.md)
 - [Performance & Memory - ANR](performance-memory.md#anr)
 
-## Further reading
+## Further reading { data-search-exclude }
 
 - [SystemServer source - Android Open Source Project](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r3/services/java/com/android/server/SystemServer.java)
 - [ActivityTaskManagerService source - Android Open Source Project](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r3/services/core/java/com/android/server/wm/ActivityTaskManagerService.java)

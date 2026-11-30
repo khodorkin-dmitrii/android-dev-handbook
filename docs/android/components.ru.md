@@ -116,7 +116,7 @@ Bundle передаётся через Binder и не рассчитан на б
 
 Если объект действительно нужно передать между Android-компонентами, обычно стоит выбрать `Parcelable`, но payload должен оставаться небольшим. Стабильный идентификатор чаще оказывается более надёжным контрактом, чем передача целого domain object.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Activity, Fragment & Lifecycle](activity-fragment-lifecycle.md)
 - [Background Work & System Behavior](background-work-system-behavior.md)

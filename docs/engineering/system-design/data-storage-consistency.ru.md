@@ -46,7 +46,7 @@ CAP означает **Consistency, Availability, Partition tolerance**. Зде�
 
 Partition не является обычной настройкой, а consistency не сводится к одному переключателю. Для баланса счёта, просмотра профиля и счётчика аналитики могут требоваться разные решения. Лучше описывать сценарий отказа и гарантию конкретной операции, чем маркировать всю систему только как «CP» или «AP».
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Основы System Design](fundamentals.ru.md)
 - [Scalability & Capacity](scalability-capacity.ru.md)

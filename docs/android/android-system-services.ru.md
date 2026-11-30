@@ -76,14 +76,14 @@ Input Manager Service (IMS) вместе с native input components коорди
 
 `dumpsys` показывает снимки этого состояния. `dumpsys activity` помогает изучать процессы и component records; в актуальных версиях сведения об activities и tasks также могут выводиться через связанные activity/task dumps. `dumpsys package` показывает данные packages, components и resolution. `dumpsys window` полезен для дисплеев, окон и focus, а `dumpsys input` - для устройств и состояния dispatch. Формат вывода зависит от версии, поэтому его лучше использовать для проверки конкретной гипотезы, а не считать расположение полей стабильным API.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Binder IPC и AIDL](binder-ipc-aidl.md)
 - [Activity, Fragment & Lifecycle](activity-fragment-lifecycle.md)
 - [Android Components](components.md)
 - [Performance & Memory - ANR](performance-memory.md#anr)
 
-## Дополнительные материалы
+## Дополнительные материалы { data-search-exclude }
 
 - [SystemServer source - Android Open Source Project](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r3/services/java/com/android/server/SystemServer.java)
 - [ActivityTaskManagerService source - Android Open Source Project](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r3/services/core/java/com/android/server/wm/ActivityTaskManagerService.java)

@@ -88,7 +88,7 @@ Prefer clarity of communication over formal UML completeness. Give each diagram 
 - Are critical async boundaries, timeouts, or failure paths visible?
 - Is the level of detail consistent with the question?
 
-## See also
+## See also { data-search-exclude }
 
 - [System Design Fundamentals](fundamentals.md)
 - [Async Processing & Messaging](async-messaging.md)

@@ -117,7 +117,7 @@ Defense in depth объединяет независимые слои, чтоб�
 - Актуальны и действительно ли нужны зависимости, проверены ли их data collection и exported components?
 - Что произойдет после invalidation ключа, повреждения хранилища, отказа refresh, ротации сертификата, reinstall или account switch?
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [HTTPS, TLS и сертификаты](https-tls-certificates.ru.md)
 - [Certificate Pinning](certificate-pinning.ru.md)

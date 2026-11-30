@@ -171,7 +171,7 @@ fun interface TextRecognizerGateway {
 - Вероятностный результат воспринимается как гарантированный факт.
 - Изображения или распознанный пользовательский контент попадают в журналы.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [ИИ на Android](overview.md)
 - [LiteRT](litert.md)

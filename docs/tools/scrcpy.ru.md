@@ -104,7 +104,7 @@ scrcpy --help
 * [Параметры видео](https://github.com/Genymobile/scrcpy/blob/master/doc/video.md) — размеры, кодеки, битрейт и FPS.
 * [Подключение](https://github.com/Genymobile/scrcpy/blob/master/doc/connection.md) — выбор устройства и настройка TCP/IP.
 
-### См. также
+### См. также { data-search-exclude }
 
 * [Обзор инструментов](overview.md)
 * [Performance Profiling and Benchmarking](performance-profiling.md) — измерение производительности приложения за пределами счётчика FPS трансляции.

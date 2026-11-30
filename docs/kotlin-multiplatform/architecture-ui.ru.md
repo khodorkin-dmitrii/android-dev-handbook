@@ -35,7 +35,7 @@ UI <── StateFlow<UiState> ── State holder <── результаты �
 
 См. [Общий и платформенный код](shared-platform-code.md), [MV Patterns](../architecture/mv-patterns.md), [UI State](../architecture/ui-state.md), [StateFlow и SharedFlow](../coroutines-flow/stateflow-sharedflow.md) и [Dependency Injection](../di/index.md).
 
-## Источники
+## Источники { data-search-exclude }
 
 - [AndroidX ViewModel для KMP](https://developer.android.com/kotlin/multiplatform/viewmodel)
 - [Рекомендации Android по KMP](https://developer.android.com/kotlin/multiplatform)

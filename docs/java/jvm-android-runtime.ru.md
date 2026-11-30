@@ -70,13 +70,13 @@ ART использует сборку мусора для управляемых
 - Измеряйте release-сборки: расположение DEX, оптимизации R8, профили и компиляция ART могут заметно отличать их от debug-сборок.
 - Для важных сценариев запуска и взаимодействия используйте Baseline Profiles и benchmarks вместо попыток напрямую управлять JIT/AOT.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Java Core](core.md)
 - [Gradle и система сборки](../android/gradle-build-system.md)
 - [Производительность и память](../android/performance-memory.md)
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Android Runtime и Dalvik](https://source.android.com/docs/core/runtime)
 - [Версии Java в Android-сборке](https://developer.android.com/build/jdks)

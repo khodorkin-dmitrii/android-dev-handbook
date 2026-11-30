@@ -154,7 +154,7 @@ fun `debounce emits latest value`() = runTest {
 
 Не используйте `Thread.sleep()` и произвольные задержки для ожидания «на всякий случай». Они замедляют набор и делают результат зависимым от нагрузки CPU и скорости CI. Coroutine tests должны использовать виртуальное время или сигналы завершения. UI tests должны опираться на idling resources Espresso, синхронизацию Compose, `mainClock` или APIs ожидания условий.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Стратегия тестирования](strategy.md)
 - [Тестирование ViewModel](viewmodel-testing.md)

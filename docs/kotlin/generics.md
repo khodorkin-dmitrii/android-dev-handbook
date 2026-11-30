@@ -108,7 +108,7 @@ val list = matches<List<String>>(listOf(42)) // true: only List is checked
 
 `reified` does not recover erased nested type arguments. Validate elements explicitly when the data is untrusted; keep unavoidable unchecked casts local and justify their invariant. See [Functions](functions.md) for inline-function details.
 
-## References
+## References { data-search-exclude }
 
 - [Kotlin: Generics](https://kotlinlang.org/docs/generics.html)
 - [Kotlin: Type system](https://kotlinlang.org/spec/type-system.html)

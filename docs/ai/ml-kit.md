@@ -171,7 +171,7 @@ Use integration tests with a curated image set for the real client. Include rota
 - Treating probabilistic output as a guaranteed fact.
 - Logging images or recognized user content.
 
-## See also
+## See also { data-search-exclude }
 
 - [AI on Android](overview.md)
 - [LiteRT](litert.md)

@@ -70,13 +70,13 @@ ART uses garbage collection for managed Java/Kotlin objects. Garbage collection 
 - Measure release builds because DEX layout, R8 optimization, profiles, and ART compilation can make them behave differently from debug builds.
 - Use Baseline Profiles and benchmarks for important startup and interaction paths instead of trying to control JIT/AOT directly.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Java Core](core.md)
 - [Gradle & Build System](../android/gradle-build-system.md)
 - [Performance & Memory](../android/performance-memory.md)
 
-## References
+## References { data-search-exclude }
 
 - [Android Runtime and Dalvik](https://source.android.com/docs/core/runtime)
 - [Java versions in Android builds](https://developer.android.com/build/jdks)

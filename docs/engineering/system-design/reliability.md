@@ -52,7 +52,7 @@ Logs, metrics, traces, and domain-level signals should answer which operation fa
 
 Reliable behavior is a trade-off among availability, correctness, latency, cost, and operational complexity. Define the failure that matters, then choose the smallest mechanism that addresses it.
 
-## See also
+## See also { data-search-exclude }
 
 - [Async Processing & Messaging](async-messaging.md)
 - [Caching & Data Freshness](caching.md)

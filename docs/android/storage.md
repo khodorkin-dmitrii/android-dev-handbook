@@ -52,7 +52,7 @@ To publish photos and videos outside your app, use `MediaStore`; to let users se
 
 See the [Android storage overview](https://developer.android.com/training/data-storage) for API selection and the [Android Keystore guidance](https://developer.android.com/privacy-and-security/keystore) for cryptographic keys.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Data Storage & Consistency](../engineering/system-design/data-storage-consistency.md)
 - [Offline-First Mobile Application](../engineering/system-design/offline-first-mobile.md)

@@ -58,7 +58,7 @@ Debug build не становится безопасным автоматиче�
 
 **Практическое правило:** решай, допустимо ли поле, при создании event, а затем повторно применяй централизованный redaction на output boundary.
 
-## См. также
+## См. также { data-search-exclude }
 
 * [Crash Reporting and Production Monitoring](crash-monitoring.md)
 * [QA-Friendly Debug Builds](qa-debug-builds.md)

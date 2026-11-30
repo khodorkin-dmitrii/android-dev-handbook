@@ -175,7 +175,7 @@ Composable `Layout` даёт прямой контроль над измерен
 
 `SubcomposeLayout` - специализированный низкоуровневый инструмент, который позволяет compose-ить контент во время measurement. Он нужен, когда последующий контент зависит от измеренных constraints или размера ранее измеренного контента, и лежит в основе constraints-aware и lazy-паттернов. Он повышает сложность и стоимость, поэтому не должен быть решением по умолчанию для обычного custom placement.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Compose Basics](basics.md)
 - [Compose Performance](performance.md)

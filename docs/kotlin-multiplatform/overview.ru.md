@@ -33,7 +33,7 @@ KMP особенно полезен, когда платформы раздел�
 
 Далее: [Структура проекта и Source Sets](project-structure.md), [Общий и платформенный код](shared-platform-code.md) и [Внедрение KMP и компромиссы](adoption-tradeoffs.md).
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Документация Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/)
 - [Стабильность поддерживаемых платформ](https://kotlinlang.org/docs/multiplatform/supported-platforms.html)

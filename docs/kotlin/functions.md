@@ -91,13 +91,13 @@ Because the concrete call-site type is substituted, the body can use `T::class`,
 
 This does not preserve every nested type argument at runtime. For example, checking `value is List<T>` cannot prove the runtime types of all list elements because those arguments are still erased.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Collections](collections.md)
 - [Generics](generics.md)
 - [Compose Basics](../compose/basics.md)
 
-## References
+## References { data-search-exclude }
 
 - [Kotlin extensions](https://kotlinlang.org/docs/extensions.html)
 - [Higher-order functions and lambdas](https://kotlinlang.org/docs/lambdas.html)

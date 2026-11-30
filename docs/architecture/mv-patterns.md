@@ -111,7 +111,7 @@ This is useful when explicit, predictable and testable transitions clarify a sta
 
 Durable outcomes should be represented in state. Truly transient UI effects require deliberately chosen delivery semantics because an inactive UI can miss an in-memory event. Keep navigation, snackbar and similar handling consistent with the project's UI-state policy.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Architecture Basics](basics.md)
 - [UI State Architecture](ui-state.md)

@@ -136,7 +136,7 @@ app     -> features // сборка приложения
 
 По мере роста проекта используйте convention plugins, version catalogs и единые module templates, чтобы не копировать Gradle configuration в каждый `build.gradle.kts`.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Architecture Basics](basics.ru.md)
 - [MV* Patterns](mv-patterns.ru.md)

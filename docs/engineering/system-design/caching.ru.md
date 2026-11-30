@@ -45,7 +45,7 @@ Client-side cache улучшает воспринимаемую latency и по�
 
 Android-специфичные варианты Room, DataStore и файлов разобраны в [Android Storage](../../android/storage.ru.md). [Пример offline-first приложения](offline-first-mobile.ru.md) показывает совместную работу локальной базы, синхронизации и pending mutations.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Data Storage & Consistency](data-storage-consistency.ru.md)
 - [Scalability & Capacity](scalability-capacity.ru.md)

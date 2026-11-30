@@ -122,13 +122,13 @@ Useful tools beyond executors and maps:
 
 On Android, keep blocking operations off the main thread and tie task ownership to the appropriate lifecycle. Check the Android API level or desugaring support before using newer Java APIs.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Java Core](core.md)
 - [Coroutines Basics](../coroutines-flow/basics.md)
 - [Coroutine Scopes & Cancellation](../coroutines-flow/scopes-cancellation.md)
 
-## References
+## References { data-search-exclude }
 
 - [Java memory model and monitors](https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html)
 - [Thread](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html) and [Object wait/notify](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html)

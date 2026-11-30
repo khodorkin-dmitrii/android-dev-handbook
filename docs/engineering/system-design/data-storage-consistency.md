@@ -46,7 +46,7 @@ CAP refers to **Consistency, Availability, and Partition tolerance**. Here consi
 
 Partitions are not a normal tuning knob, and consistency is not one universal setting. Choices may differ by operation: an account balance, a profile view, and an analytics counter can require different behavior. State the failure scenario and the guarantee instead of labeling an entire system only “CP” or “AP.”
 
-## See also
+## See also { data-search-exclude }
 
 - [System Design Fundamentals](fundamentals.md)
 - [Scalability & Capacity](scalability-capacity.md)

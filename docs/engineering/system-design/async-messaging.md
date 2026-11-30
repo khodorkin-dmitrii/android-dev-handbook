@@ -61,7 +61,7 @@ Retry transient failures with bounded attempts, backoff, and jitter. A **DLQ (De
 
 Queues do not guarantee that work happens exactly once. Durable enqueueing, consumer idempotency, observability, and recovery procedures together define reliability. Acknowledge the message after durably recording its business effect, within the broker's delivery contract.
 
-## See also
+## See also { data-search-exclude }
 
 - [System Design Fundamentals](fundamentals.md)
 - [Scalability & Capacity](scalability-capacity.md)

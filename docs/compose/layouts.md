@@ -175,7 +175,7 @@ Start with standard layouts and custom modifiers. They are easier to read, test 
 
 `SubcomposeLayout` is a specialized lower-level tool that can compose content during measurement. It is useful when later content depends on measured constraints or the measured size of earlier content, and it underpins patterns such as constraints-aware and lazy composition. It adds complexity and cost, so it should not be the default solution for ordinary custom placement.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Compose Basics](basics.md)
 - [Compose Performance](performance.md)

@@ -130,7 +130,7 @@ Suppressing TLS errors is not a temporary fix. Correct the server chain, hostnam
 - Test supported Android versions, hostnames, redirect paths, and server-chain deployment.
 - Monitor certificate renewal and intermediate-chain changes before production rollout.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Android Security Basics](index.md)
 - [Certificate Pinning](certificate-pinning.md)

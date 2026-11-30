@@ -112,6 +112,6 @@ class UserRepository : BaseRepository() {
 
 Такой подход делает точки расширения явными и снижает риск случайно изменить унаследованное поведение.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [`lateinit` и `lazy`](lateinit-lazy.md)

@@ -107,7 +107,7 @@ Pinning может быть оправдан для ценных финансо�
 
 Стандартный platform TLS часто предпочтительнее при обычном риске приложения, сторонней или CDN-managed infrastructure, отсутствии возможности согласовать certificate rotation и в продуктах, где риск outage превышает пользу от дополнительного ограничения доверия. Корректные chain validation, hostname verification, cleartext blocking, dependency maintenance и backend authorization остаются надежной базой.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [HTTPS, TLS и сертификаты](https-tls-certificates.md)
 - [Основы безопасности Android](index.md)

@@ -461,7 +461,7 @@ Choose **Navigation 3** when:
 
 For a new Compose-first application, evaluate Navigation 3 first if its supported patterns match your requirements. A stable Navigation 2 application does not need to migrate merely because the newer library exists.
 
-## See also
+## See also { data-search-exclude }
 
 * [State & Recomposition](state-recomposition.md)
 * [Side Effects](side-effects.md)
@@ -470,7 +470,7 @@ For a new Compose-first application, evaluate Navigation 3 first if its supporte
 * [Lifecycle-aware Collection](../coroutines-flow/lifecycle-aware-collection.md)
 * [Compose Testing](testing.md)
 
-## Further reading
+## Further reading { data-search-exclude }
 
 * [Navigation 3 overview](https://developer.android.com/guide/navigation/navigation-3)
 * [Navigation 3 basics](https://developer.android.com/guide/navigation/navigation-3/basics)

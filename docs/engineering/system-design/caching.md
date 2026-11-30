@@ -45,7 +45,7 @@ A client-side cache improves perceived latency and can support offline use, but 
 
 Android-specific choices such as Room, DataStore, and files are covered in [Android Storage](../../android/storage.md). The [offline-first example](offline-first-mobile.md) shows how a local database, synchronization, and pending mutations can work together.
 
-## See also
+## See also { data-search-exclude }
 
 - [Data Storage & Consistency](data-storage-consistency.md)
 - [Scalability & Capacity](scalability-capacity.md)

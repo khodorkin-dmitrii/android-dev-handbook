@@ -51,7 +51,7 @@ Put privileged implementations in an internal build-variant source set or module
 
 Internal builds still need controlled distribution, access checks, safe environment switching, redacted diagnostics, and an audit trail for dangerous actions. Limit access to production data. See [QA-Friendly Debug Builds](qa-debug-builds.md) for export safeguards.
 
-## See also
+## See also { data-search-exclude }
 
 * [QA-Friendly Debug Builds](qa-debug-builds.md)
 * [Logging and Diagnostic Data](logging-diagnostics.md)

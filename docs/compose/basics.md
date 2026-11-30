@@ -110,7 +110,7 @@ For example, if color is read inside `Modifier.drawBehind { drawCircle(color) }`
 
 **In short:** Jetpack Compose rendering pipeline has three main phases: Composition, Layout, and Drawing. A state change may restart one or more phases depending on where that state is read.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Compose Layouts & Containers](layouts.md)
 - [State & Recomposition](state-recomposition.md)

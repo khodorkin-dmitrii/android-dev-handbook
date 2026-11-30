@@ -106,13 +106,13 @@ interface IDeviceStatusService {
 
 Stable AIDL добавляет контроль совместимости и версионирование для платформенных компонентов, которые могут обновляться независимо, включая некоторые границы APEX и HAL. Он решает задачу платформенной интеграции и вводит более строгие правила интерфейса. Обычному application-level AIDL service, как правило, не нужен build workflow Stable AIDL, но его контракт все равно должен сохранять совместимость с независимо обновляемыми клиентами.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Android Components - Bound Service](components.md#bound-service)
 - [Основные системные службы Android](android-system-services.md)
 - [Performance & Memory - ANR](performance-memory.md#anr)
 
-## Дополнительные материалы
+## Дополнительные материалы { data-search-exclude }
 
 - [Binder overview - Android Open Source Project](https://source.android.com/docs/core/architecture/ipc/binder-overview)
 - [AIDL overview - Android Open Source Project](https://source.android.com/docs/core/architecture/aidl)

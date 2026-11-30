@@ -38,7 +38,7 @@ WebSockets, streaming, gRPC/protobuf payloads, and traffic outside the inspected
 
 Keep routine logs to approved metadata. `HttpLoggingInterceptor.Level.BASIC` omits headers and bodies, but still logs the URL, which may contain sensitive path or query values. Use it only when URLs are safe; enable `BODY` briefly in a controlled build with redaction, and never ship unrestricted body logging.
 
-## See also
+## See also { data-search-exclude }
 
 * [Retrofit / OkHttp](../networking/retrofit-okhttp.md)
 * [HTTP / REST](../networking/http-rest.md)

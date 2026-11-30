@@ -29,7 +29,7 @@ A memory leak is therefore usually a lifetime bug: an object is still reachable 
 
 Frequent temporary allocations can trigger more GC work and contribute to jank. Measure with Android Studio or Perfetto before optimizing, and inspect retained-reference paths when diagnosing a leak.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Performance & Memory](../android/performance-memory.md)
 - [JVM / Android Runtime](../java/jvm-android-runtime.md)

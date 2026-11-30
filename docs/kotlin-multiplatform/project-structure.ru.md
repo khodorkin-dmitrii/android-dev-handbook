@@ -64,7 +64,7 @@ Gradle-модули задают границы сборки, зависимос
 
 См. [Общий и платформенный код](shared-platform-code.md), [Multi-module Architecture](../architecture/multi-module.md) и [Внедрение KMP и компромиссы](adoption-tradeoffs.md).
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Структура KMP-проекта](https://kotlinlang.org/docs/multiplatform/multiplatform-discover-project.html)
 - [Иерархия source sets](https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html)

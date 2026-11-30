@@ -119,7 +119,7 @@ Use `SpannableString` when the characters are fixed and only spans change. Use `
 
 Span ranges are index-based, so do not hardcode offsets that assume a particular translation. Derive ranges from localized content or use annotated resources. A `ClickableSpan` also requires an appropriate `movementMethod`, such as `LinkMovementMethod`, and meaningful accessibility behavior.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [`lateinit` vs `lazy`](../kotlin/lateinit-lazy.md)
 - [Activity, Fragment & Lifecycle](activity-fragment-lifecycle.md)

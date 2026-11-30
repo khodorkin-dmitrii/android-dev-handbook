@@ -51,7 +51,7 @@ A useful test is deterministic, isolated, readable and fast enough for its feedb
 
 Run fast tests on every change and broader suites in CI. Treat flaky tests as defects: fix or quarantine them with an owner and deadline instead of normalizing retries.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [ViewModel Testing](viewmodel-testing.md)
 - [Coroutines & Flow Testing](coroutines-flow-testing.md)

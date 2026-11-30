@@ -245,7 +245,7 @@ AGSL не стоит выбирать, если задачу проще реши
 
 **Коротко:** AGSL полезен, когда действительно нужен programmable per-fragment effect, но полный graphics engine был бы избыточен.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Android Canvas](canvas.md)
 - [OpenGL ES](opengl-es.md)
@@ -253,7 +253,7 @@ AGSL не стоит выбирать, если задачу проще реши
 - [2D и 3D Rendering](2d-3d-rendering.md)
 - [Compose Performance](../compose/performance.md)
 
-## Официальные материалы
+## Официальные материалы { data-search-exclude }
 
 - [Android Graphics Shading Language](https://developer.android.com/develop/ui/views/graphics/agsl)
 - [Using AGSL in your Android app](https://developer.android.com/develop/ui/views/graphics/agsl/using-agsl)

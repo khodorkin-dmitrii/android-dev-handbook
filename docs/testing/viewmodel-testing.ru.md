@@ -138,7 +138,7 @@ val viewModel = ProfileViewModel(repository, savedStateHandle)
 
 Локальный тест `ViewModel` проверяет чтение и запись handle, а не пересоздание Android-процесса. Если контракт зависит от Navigation, `SavedStateRegistry` или реального lifecycle restoration, нужен integration или instrumented test.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Стратегия тестирования](strategy.md)
 - [Тестирование Coroutines и Flow](coroutines-flow-testing.md)

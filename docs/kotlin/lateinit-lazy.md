@@ -110,7 +110,7 @@ private val notificationManager by lazy {
 
 Dependencies are usually better supplied through constructor injection where the framework and architecture allow it. `lateinit` field injection should not replace an explicit dependency contract merely to avoid constructor parameters.
 
-## See also
+## See also { data-search-exclude }
 
 - [`object` declarations and companion objects](classes-and-types.md)
 - [ViewBinding vs DataBinding](../android/view-system-xml-ui.md#viewbinding-vs-databinding)

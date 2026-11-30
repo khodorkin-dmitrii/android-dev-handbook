@@ -302,7 +302,7 @@ JWT does not automatically solve revocation or logout. For ID tokens, use a stan
 - Retaining tokens, caches, or in-flight work after logout or account switch.
 - Trusting decoded JWT claims without standards-compliant validation.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Android Keystore and Secure Storage](keystore-secure-storage.md)
 - [Android Security Basics](index.md)

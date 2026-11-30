@@ -116,7 +116,7 @@ This matters when a `ViewModel` outlives its UI consumer. During a lifecycle gap
 
 Critical results and information that must not be lost should usually be reduced to recoverable `UiState`. Non-critical transient effects may use a separate `Channel`- or `SharedFlow`-based stream when the owner, buffering, lifecycle and delivery semantics are defined explicitly.
 
-## See also
+## See also { data-search-exclude }
 
 - [Flow Basics](flow-basics.md)
 - [StateFlow & SharedFlow](stateflow-sharedflow.md)

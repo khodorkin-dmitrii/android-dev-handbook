@@ -50,7 +50,7 @@ KMP may be unjustified when little behavior can be shared, the platforms intenti
 
 Choose KMP when measured product and maintenance value justifies technical and organizational cost. Shared-code percentage alone is a poor success metric.
 
-## References
+## References { data-search-exclude }
 
 - [Kotlin Multiplatform documentation](https://kotlinlang.org/docs/multiplatform/)
 - [Kotlin Multiplatform quickstart](https://kotlinlang.org/docs/multiplatform/quickstart.html)

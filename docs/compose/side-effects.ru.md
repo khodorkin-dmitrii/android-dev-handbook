@@ -376,7 +376,7 @@ DisposableEffect(Unit) {
 
 Обычно это признак, что лучше подходит другой Effect API.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [State & Recomposition](state-recomposition.md)
 - [Compose Performance](performance.md)

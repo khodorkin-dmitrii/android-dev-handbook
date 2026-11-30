@@ -154,7 +154,7 @@ The operator and the test must use dispatchers backed by the same scheduler. If 
 
 Do not use `Thread.sleep()` or arbitrary delays to wait "just in case". They slow the suite and make results depend on CPU load and CI speed. Coroutine tests should use virtual time or completion signals. UI tests should use Espresso idling resources, Compose synchronization, `mainClock` or condition-based waiting APIs.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Testing Strategy](strategy.md)
 - [ViewModel Testing](viewmodel-testing.md)

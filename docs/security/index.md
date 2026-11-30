@@ -117,7 +117,7 @@ Use this list during design or pull-request review. It helps find common gaps bu
 - Are dependencies current, necessary, and reviewed for data collection and exposed components?
 - What happens after key invalidation, corrupt storage, token refresh denial, certificate rotation, app reinstall, or account switch?
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [HTTPS, TLS and Certificates](https-tls-certificates.md)
 - [Certificate Pinning](certificate-pinning.md)

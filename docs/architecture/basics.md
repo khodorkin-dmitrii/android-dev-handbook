@@ -63,7 +63,7 @@ For an offline-first feature, a local database is often the source of truth: net
 
 UI state has the same ownership principle. A screen should render from one state holder instead of combining unrelated mutable fields in the UI. User actions go back to the owner, which updates the state. This reduces desynchronization, race conditions and bugs after recreation.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [UI State Architecture](ui-state.md)
 - [MV* Patterns](mv-patterns.md)

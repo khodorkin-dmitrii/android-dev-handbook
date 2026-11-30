@@ -108,7 +108,7 @@ val list = matches<List<String>>(listOf(42)) // true: проверяется т�
 
 `reified` не восстанавливает стёртые вложенные аргументы типов. Для недоверенных данных проверяйте элементы явно; неизбежные непроверяемые приведения изолируйте и обосновывайте инвариантом. Подробнее об inline-функциях см. [Функции](functions.md).
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Kotlin: Generics](https://kotlinlang.org/docs/generics.html)
 - [Kotlin: Type system](https://kotlinlang.org/spec/type-system.html)

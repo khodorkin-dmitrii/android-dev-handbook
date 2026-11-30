@@ -109,13 +109,13 @@ A value class has one read-only primary-constructor property. It may have method
 
 The compiler can represent it as the underlying value, but boxing can occur with generics, interfaces and nullable usage. Do not promise allocation-free behavior in every context. Value classes have no referential identity; `===` is prohibited. JVM function-name mangling and Java-call-site constraints also matter for public APIs.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Kotlin Basics](basics.md)
 - [Kotlin vs Java](kotlin-vs-java.md)
 - [UI State Architecture](../architecture/ui-state.md)
 
-## References
+## References { data-search-exclude }
 
 - [Kotlin: Data classes](https://kotlinlang.org/docs/data-classes.html)
 - [Kotlin: Sealed classes and interfaces](https://kotlinlang.org/docs/sealed-classes.html)

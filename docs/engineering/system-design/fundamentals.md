@@ -102,7 +102,7 @@ Useful review questions:
 
 The goal is not to draw more boxes. It is to make ownership, contracts, critical paths, failure behavior, and trade-offs explicit enough to evaluate.
 
-## See also
+## See also { data-search-exclude }
 
 - [Scalability & Capacity](scalability-capacity.md)
 - [Data Storage & Consistency](data-storage-consistency.md)

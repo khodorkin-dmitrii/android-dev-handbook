@@ -30,7 +30,7 @@ Android Studio Memory Profiler позволяет записывать выде�
 
 Не используй `WeakReference` как стандартное исправление: она может скрыть ошибку владения и приводить к неожиданному исчезновению значения. Исправляй границу жизненного цикла.
 
-## См. также
+## См. также { data-search-exclude }
 
 * [Производительность и память](../android/performance-memory.md)
 * [Activity, Fragment и жизненный цикл](../android/activity-fragment-lifecycle.md)

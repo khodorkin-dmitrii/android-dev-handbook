@@ -39,7 +39,7 @@ FCM provides a short push-handling window, not unlimited background execution. K
 
 Restrictions also affect services, implicit broadcasts, location, jobs, and network access. Design for delays, process death, duplicate attempts, and retries; make background operations idempotent when possible.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Android Components](components.md)
 - [Activity, Fragment & Lifecycle](activity-fragment-lifecycle.md)

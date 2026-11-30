@@ -250,7 +250,7 @@ Useful principles:
 
 **Key idea:** a healthy Android build is explicit, reproducible, and unsurprising. Its module graph, inputs, outputs, and variant differences should be easy to explain.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Multi-module Architecture](../architecture/multi-module.md)
 - [Performance & Memory](performance-memory.md)

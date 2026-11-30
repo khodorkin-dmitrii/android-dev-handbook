@@ -102,7 +102,7 @@ Observability должна охватывать весь критический 
 
 Цель не в количестве блоков на схеме. Важно сделать владение, контракты, критические пути, поведение при сбоях и компромиссы достаточно явными для оценки решения.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Scalability & Capacity](scalability-capacity.ru.md)
 - [Data Storage & Consistency](data-storage-consistency.ru.md)

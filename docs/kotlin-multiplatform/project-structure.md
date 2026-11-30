@@ -64,7 +64,7 @@ Gradle modules define build, dependency, API, and ownership boundaries. Source s
 
 See [Shared vs Platform-Specific Code](shared-platform-code.md), [Multi-module Architecture](../architecture/multi-module.md), and [KMP Adoption and Trade-offs](adoption-tradeoffs.md).
 
-## References
+## References { data-search-exclude }
 
 - [KMP project structure](https://kotlinlang.org/docs/multiplatform/multiplatform-discover-project.html)
 - [Source set hierarchy](https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html)

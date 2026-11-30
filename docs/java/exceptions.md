@@ -65,13 +65,13 @@ Add context that helps diagnose the operation, but do not log secrets, tokens, p
 
 On Android, an uncaught exception on the main thread normally terminates the app process. Handle expected failures near the appropriate boundary, convert them into UI state when useful, and keep the original cause available for diagnostics.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Java Core](core.md)
 - [Java Concurrency](concurrency.md)
 - [Coroutines: Scopes & Cancellation](../coroutines-flow/scopes-cancellation.md)
 
-## References
+## References { data-search-exclude }
 
 - [Java Language Specification: Exceptions](https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html)
 - [`Throwable`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html)

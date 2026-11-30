@@ -52,7 +52,7 @@ Logs, metrics, traces и доменные сигналы должны показ
 
 Надёжное поведение является компромиссом между availability, корректностью, latency, стоимостью и операционной сложностью. Сначала определите важный сценарий отказа, затем выберите минимальный механизм, который его покрывает.
 
-## См. также
+## См. также { data-search-exclude }
 
 - [Async Processing & Messaging](async-messaging.ru.md)
 - [Caching & Data Freshness](caching.ru.md)

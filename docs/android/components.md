@@ -116,7 +116,7 @@ Bundles are transferred through Binder and are not designed for large object gra
 
 Prefer `Parcelable` for Android component boundaries when an object must be passed, but keep payloads small. An identifier is usually a more robust contract than transferring an entire domain object.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Activity, Fragment & Lifecycle](activity-fragment-lifecycle.md)
 - [Background Work & System Behavior](background-work-system-behavior.md)

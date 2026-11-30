@@ -104,7 +104,7 @@ To turn the recording into a short GIF, follow [FFmpeg for App Demos](ffmpeg.md)
 * [Video options](https://github.com/Genymobile/scrcpy/blob/master/doc/video.md) - sizing, codecs, bit rate, and FPS.
 * [Connection](https://github.com/Genymobile/scrcpy/blob/master/doc/connection.md) - device selection and TCP/IP setup.
 
-### See also
+### See also { data-search-exclude }
 
 * [Tools Overview](overview.md)
 * [Performance Profiling and Benchmarking](performance-profiling.md) - measuring application performance beyond the mirroring FPS counter.

@@ -91,13 +91,13 @@ inline fun <reified T> Any?.isType(): Boolean = this is T
 
 Это не сохраняет все вложенные аргументы типов во время выполнения. Например, проверка `value is List<T>` не доказывает runtime-типы всех элементов списка, потому что эти аргументы по-прежнему стираются.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Коллекции](collections.ru.md)
 - [Обобщения](generics.ru.md)
 - [Основы Compose](../compose/basics.ru.md)
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Kotlin extensions](https://kotlinlang.org/docs/extensions.html)
 - [Higher-order functions and lambdas](https://kotlinlang.org/docs/lambdas.html)

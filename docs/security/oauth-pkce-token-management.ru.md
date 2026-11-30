@@ -302,7 +302,7 @@ JWT не решает автоматически revocation или logout. Дл�
 - Сохранение tokens, caches или in-flight work после logout или account switch.
 - Доверие decoded JWT claims без standards-compliant validation.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Android Keystore и безопасное хранение](keystore-secure-storage.md)
 - [Основы безопасности Android](index.md)

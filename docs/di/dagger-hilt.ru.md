@@ -148,7 +148,7 @@ Activity или fragment, которым принадлежит ViewModel, до�
 - scoped binding зависит от объекта из более короткоживущего компонента;
 - Gradle-модуль с bindings не входит в транзитивные зависимости приложения.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Основы DI](basics.md)
 - [Koin](koin.md)

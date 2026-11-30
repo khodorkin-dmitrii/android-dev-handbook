@@ -33,7 +33,7 @@ KMP is most useful when platforms share meaningful behavior and the team can own
 
 Continue with [Project Structure and Source Sets](project-structure.md) for the build model, [Shared vs Platform-Specific Code](shared-platform-code.md) for boundary choices, and [KMP Adoption and Trade-offs](adoption-tradeoffs.md) for the decision framework.
 
-## References
+## References { data-search-exclude }
 
 - [Kotlin Multiplatform documentation](https://kotlinlang.org/docs/multiplatform/)
 - [Stability of supported platforms](https://kotlinlang.org/docs/multiplatform/supported-platforms.html)

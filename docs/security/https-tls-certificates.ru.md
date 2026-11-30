@@ -130,7 +130,7 @@ val unsafeHostnameVerifier = HostnameVerifier { _, _ -> true }
 - Тестируйте поддерживаемые Android versions, hostnames, redirects и server-chain deployment.
 - Отслеживайте renewal сертификатов и изменения intermediate chain до production rollout.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Основы безопасности Android](index.md)
 - [Certificate Pinning](certificate-pinning.md)

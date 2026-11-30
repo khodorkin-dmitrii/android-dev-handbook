@@ -39,7 +39,7 @@ Firebase Crashlytics поддерживает отчёты о сбоях Android
 
 При оценке доли пользователей или сеансов без сбоев задай знаменатель и сравнивай одинаковые окна релизов: одно число событий не показывает масштаб проблемы.
 
-## См. также
+## См. также { data-search-exclude }
 
 * [Performance & Memory](../android/performance-memory.md) - основы ANR
 * [Logging and Diagnostic Data](logging-diagnostics.md)

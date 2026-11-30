@@ -38,7 +38,7 @@ Application interceptor OkHttp может добавить ID запроса и 
 
 В обычных логах оставляй только разрешённые метаданные. `HttpLoggingInterceptor.Level.BASIC` не выводит заголовки и тела, но выводит URL с потенциально чувствительными значениями пути или query. Используй его только для безопасных URL; уровень `BODY` включай ненадолго в контролируемой сборке с редактированием данных и не выпускай сборку с неограниченным логированием тел.
 
-## См. также
+## См. также { data-search-exclude }
 
 * [Retrofit / OkHttp](../networking/retrofit-okhttp.md)
 * [HTTP / REST](../networking/http-rest.md)

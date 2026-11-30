@@ -212,7 +212,7 @@ Backup или device transfer могут восстановить ciphertext б�
 
 Это ориентиры, а не универсальная политика. Итоговое решение зависит от чувствительности данных, offline requirements, account model, поддерживаемых Android versions и ожиданий от recovery.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Основы безопасности Android](index.md)
 - [OAuth 2.0, PKCE и управление токенами](oauth-pkce-token-management.md)

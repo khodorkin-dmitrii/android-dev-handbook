@@ -125,7 +125,7 @@ Intent flags control `Activity` launch and back stack behavior for a specific `I
 
 `launchMode` defines default behavior in the manifest, while intent flags customize launch behavior for a specific `Intent`.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [Android Components](components.md)
 - [Core Android System Services](android-system-services.md)

@@ -88,7 +88,7 @@ Separate deterministic preprocessing and postprocessing from the runtime adapter
 
 For classification or detection, evaluate task-specific metrics and confidence thresholds instead of expecting perfect output. For generative features, do not assert one exact sentence: validate constraints and use repeatable quality and safety evaluations. Record the model/API version with regression results because the same input can produce different output after an update.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [ML Kit](ml-kit.md) - ready-made on-device APIs for common mobile use cases.
 - [LiteRT](litert.md) - custom models and direct control of the inference pipeline.

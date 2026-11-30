@@ -376,7 +376,7 @@ DisposableEffect(Unit) {
 
 This is usually a sign that another effect API fits better.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [State & Recomposition](state-recomposition.md)
 - [Compose Performance](performance.md)

@@ -122,13 +122,13 @@ counts.merge("success", 1, Integer::sum);
 
 В Android выносите блокирующие операции из главного потока и связывайте владение задачами с подходящим жизненным циклом. Перед использованием новых Java API проверяйте уровень Android API или поддержку desugaring.
 
-## Связанные темы
+## Связанные темы { data-search-exclude }
 
 - [Java Core](core.md)
 - [Основы корутин](../coroutines-flow/basics.md)
 - [Области жизни и отмена корутин](../coroutines-flow/scopes-cancellation.md)
 
-## Источники
+## Источники { data-search-exclude }
 
 - [Модель памяти Java и мониторы](https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html)
 - [Thread](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html) и [Object wait/notify](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html)

@@ -79,7 +79,7 @@ Hilt is a strong default when a large Android graph benefits from strict compile
 
 Do not choose only by project size. Consider team experience, build tooling, failure detection, lifecycle ownership, test strategy and whether the dependency graph crosses platform boundaries.
 
-## Related topics
+## Related topics { data-search-exclude }
 
 - [DI Basics](basics.md)
 - [Dagger / Hilt](dagger-hilt.md)
