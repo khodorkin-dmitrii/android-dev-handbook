@@ -144,16 +144,16 @@ Statuses: `TODO` — not reviewed yet; `COVERED` — already answered well in th
 
 ### Current snapshot
 
-1. Last Gradle tracker update: 2026-11-30
+1. Last Gradle tracker update: 2026-12-01
 1. Total questions tracked: 22
-1. Reviewed: 13
-1. TODO: 9
+1. Reviewed: 14
+1. TODO: 8
 
 | Status | Total |
 |---|---:|
-| `COVERED` | 7 |
+| `COVERED` | 8 |
 | `PREPARED` | 6 |
-| `TODO` | 9 |
+| `TODO` | 8 |
 
 After `PREPARED` changes are integrated into the Handbook, rerun the Handbook metrics scripts. Refresh this snapshot whenever a Gradle Tracker status changes.
 
@@ -170,7 +170,7 @@ After `PREPARED` changes are integrated into the Handbook, rerun the Handbook me
 1. **COVERED**, 2026-11-28, How do `api` and `implementation` differ in a library module, and how does that choice affect consuming modules?, Answered in both versions of `android/gradle-build-system.md`; no article changes needed.
 1. **COVERED**, 2026-11-29, What are `compileOnly`, `runtimeOnly`, `testImplementation`, and `androidTestImplementation` used for?, Answered in both versions of `android/gradle-build-system.md`; no article changes needed.
 1. **COVERED**, 2026-11-30, Where did a transitive dependency come from, and why was a particular version selected?, Answered with `dependencies` and `dependencyInsight` in both versions of `shorts/gradle.md`; no article changes needed.
-1. **TODO**, —, How would you investigate a dependency version conflict using `dependencies` and `dependencyInsight`?, —
+1. **COVERED**, 2026-12-01, How would you investigate a dependency version conflict using `dependencies` and `dependencyInsight`?, Answered with both diagnostic commands and version-selection guidance in both versions of `shorts/gradle.md`; no article changes needed.
 1. **TODO**, —, What problem does `libs.versions.toml` solve, and what does a version catalog not solve on its own?, —
 1. **TODO**, —, Why is the first build slow while a subsequent build is fast? How do up-to-date checks, the build cache, and the configuration cache differ?, —
 1. **TODO**, —, Why can a change in one module cause other modules to rebuild, and how would you investigate it?, —
