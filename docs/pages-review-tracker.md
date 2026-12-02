@@ -144,16 +144,16 @@ Statuses: `TODO` — not reviewed yet; `COVERED` — already answered well in th
 
 ### Current snapshot
 
-1. Last Gradle tracker update: 2026-12-01
+1. Last Gradle tracker update: 2026-12-02
 1. Total questions tracked: 22
-1. Reviewed: 14
-1. TODO: 8
+1. Reviewed: 17
+1. TODO: 5
 
 | Status | Total |
 |---|---:|
-| `COVERED` | 8 |
+| `COVERED` | 11 |
 | `PREPARED` | 6 |
-| `TODO` | 8 |
+| `TODO` | 5 |
 
 After `PREPARED` changes are integrated into the Handbook, rerun the Handbook metrics scripts. Refresh this snapshot whenever a Gradle Tracker status changes.
 
@@ -171,9 +171,9 @@ After `PREPARED` changes are integrated into the Handbook, rerun the Handbook me
 1. **COVERED**, 2026-11-29, What are `compileOnly`, `runtimeOnly`, `testImplementation`, and `androidTestImplementation` used for?, Answered in both versions of `android/gradle-build-system.md`; no article changes needed.
 1. **COVERED**, 2026-11-30, Where did a transitive dependency come from, and why was a particular version selected?, Answered with `dependencies` and `dependencyInsight` in both versions of `shorts/gradle.md`; no article changes needed.
 1. **COVERED**, 2026-12-01, How would you investigate a dependency version conflict using `dependencies` and `dependencyInsight`?, Answered with both diagnostic commands and version-selection guidance in both versions of `shorts/gradle.md`; no article changes needed.
-1. **TODO**, —, What problem does `libs.versions.toml` solve, and what does a version catalog not solve on its own?, —
-1. **TODO**, —, Why is the first build slow while a subsequent build is fast? How do up-to-date checks, the build cache, and the configuration cache differ?, —
-1. **TODO**, —, Why can a change in one module cause other modules to rebuild, and how would you investigate it?, —
+1. **COVERED**, 2026-12-02, What problem does `libs.versions.toml` solve, and what does a version catalog not solve on its own?, Answered in both versions of `shorts/gradle.md` and `android/gradle-build-system.md`; no article changes needed.
+1. **COVERED**, 2026-12-02, Why is the first build slow while a subsequent build is fast? How do up-to-date checks, the build cache, and the configuration cache differ?, Answered in both versions of `shorts/gradle.md`; no article changes needed.
+1. **COVERED**, 2026-12-02, Why can a change in one module cause other modules to rebuild, and how would you investigate it?, Answered in both versions of `shorts/gradle.md`; no article changes needed.
 1. **TODO**, —, How would you identify a build bottleneck before changing Gradle settings?, —
 1. **TODO**, —, Why does expensive work during the configuration phase slow down builds?, —
 2. **TODO**, —, How would you define a custom task's inputs and outputs so Gradle can skip or cache its work?, —
