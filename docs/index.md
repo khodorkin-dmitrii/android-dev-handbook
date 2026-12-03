@@ -69,6 +69,6 @@ _Last updated: {{LAST_UPDATED}}_
 | Domains | 17 | 17 |
 | Pages | 114 | 114 |
 | Sections | 559 | 559 |
-| Topics | 599 | 599 |
-| Words | 96983 | 89488 |
+| Topics | 601 | 601 |
+| Words | 97376 | 89837 |
 <!-- END GENERATED HANDBOOK STATS -->

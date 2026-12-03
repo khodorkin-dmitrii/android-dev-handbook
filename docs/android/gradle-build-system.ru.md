@@ -237,6 +237,49 @@ android {
 
 AGP выбирает первый доступный fallback в этом измерении. Указывай только flavor библиотеки с совместимым поведением. Если у библиотеки есть *дополнительное измерение flavors*, которого нет у приложения, вместо этого задай `missingDimensionStrategy("dimension", "preferredFlavor")` в `defaultConfig` приложения (или в конкретном flavor). Для измерения, которое есть только у приложения, такая стратегия не нужна.
 
+### Подключение собственной задачи к артефактам AGP
+
+Когда задаче нужен артефакт Android-сборки, используйте Variant API. В `androidComponents.onVariants` при необходимости выберите варианты, лениво зарегистрируйте задачу и задайте её объявленный вход через `variant.artifacts.get(...)`. Например, задача читает итоговый объединённый манифест каждого release-варианта в `app/build.gradle.kts`:
+
+```kotlin
+import com.android.build.api.artifact.SingleArtifact
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
+
+abstract class InspectMergedManifest : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val manifestFile: RegularFileProperty
+
+    @get:OutputFile
+    abstract val reportFile: RegularFileProperty
+
+    @TaskAction
+    fun inspect() {
+        val lines = manifestFile.get().asFile.readText().lineSequence().count()
+        val report = reportFile.get().asFile
+        report.parentFile.mkdirs()
+        report.writeText("Merged manifest lines: $lines\n")
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        tasks.register<InspectMergedManifest>("inspect${variant.name.replaceFirstChar { it.uppercase() }}Manifest") {
+            manifestFile.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+            reportFile.set(layout.buildDirectory.file("reports/manifests/${variant.name}.txt"))
+        }
+    }
+}
+```
+
+Провайдер артефакта несёт зависимость от производящей задачи: при вызове задачи проверки манифест будет готов. Регистрация **не** добавляет её автоматически в `assemble`: если проверка должна входить в другой сценарий сборки, подключите провайдер задачи к потребителю или lifecycle-задаче. Если требуется **изменить** артефакт AGP, для преобразуемого файлового артефакта используйте `variant.artifacts.use(taskProvider).wiredWithFiles(input, output).toTransform(SingleArtifact.MERGED_MANIFEST)`. Операцию и метод `wiredWith*` выбирают по поддерживаемым операциям, числу элементов артефакта и типу файла или каталога. Не полагайтесь на жёсткие пути `build/intermediates`, имена внутренних задач AGP, ранний вызов `get()` при конфигурации и хуки `afterEvaluate`.
+
 ## APK, AAB и оптимизация
 
 APK - устанавливаемый пакет с DEX-кодом, ресурсами, манифестом и, при необходимости, нативными библиотеками. Он удобен для локальной установки, тестирования и распространения вне магазинов.

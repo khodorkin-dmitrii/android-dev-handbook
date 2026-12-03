@@ -237,6 +237,49 @@ android {
 
 AGP uses the first available fallback in that dimension. Choose only a library flavor whose behavior is compatible with the app. If the library has an *extra flavor dimension* absent from the app, use `missingDimensionStrategy("dimension", "preferredFlavor")` in the app's `defaultConfig` (or a specific flavor) instead. A dimension present only in the app does not need this strategy.
 
+### Connecting custom tasks to AGP build artifacts
+
+Use the AGP Variant API when a task needs an Android build artifact. In `androidComponents.onVariants`, optionally select variants, register a task lazily, and set its declared input from `variant.artifacts.get(...)`. For example, a task that reads the final merged manifest of each release variant can be wired in `app/build.gradle.kts`:
+
+```kotlin
+import com.android.build.api.artifact.SingleArtifact
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
+
+abstract class InspectMergedManifest : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val manifestFile: RegularFileProperty
+
+    @get:OutputFile
+    abstract val reportFile: RegularFileProperty
+
+    @TaskAction
+    fun inspect() {
+        val lines = manifestFile.get().asFile.readText().lineSequence().count()
+        val report = reportFile.get().asFile
+        report.parentFile.mkdirs()
+        report.writeText("Merged manifest lines: $lines\n")
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        tasks.register<InspectMergedManifest>("inspect${variant.name.replaceFirstChar { it.uppercase() }}Manifest") {
+            manifestFile.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+            reportFile.set(layout.buildDirectory.file("reports/manifests/${variant.name}.txt"))
+        }
+    }
+}
+```
+
+The artifact provider carries the producing task dependency, so the manifest is ready when this inspection task is requested. Registering the task does **not** automatically add it to `assemble`: wire its provider to a consumer or lifecycle task if it must run as part of another workflow. If the task must **change** an AGP artifact, use `variant.artifacts.use(taskProvider).wiredWithFiles(input, output).toTransform(SingleArtifact.MERGED_MANIFEST)` for a transformable file artifact instead. Choose the operation and `wiredWith*` method according to the artifact's supported operations, cardinality, and file or directory type. Avoid hard-coded `build/intermediates` paths, AGP task names, eager `get()` calls during configuration, and `afterEvaluate` hooks.
+
 ## APK, AAB, and shrinking
 
 An APK is an installable package containing DEX code, resources, the manifest, and optional native libraries. It is convenient for local installation, testing, and distribution outside stores.

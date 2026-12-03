@@ -63,6 +63,10 @@ Put code in the corresponding source set, such as `src/demoDebug/kotlin`, and de
 
 Use `matchingFallbacks` when the app and library have the same flavor dimension but use different flavor names. Use `missingDimensionStrategy` when the library has an additional flavor dimension that the app does not define. These APIs solve different kinds of mismatches and are not interchangeable.
 
+### How would you connect a custom task to Android build artifacts using the AGP Variant API?
+
+In `androidComponents.onVariants` (optionally with a selector), register a task per variant. Declare its inputs and outputs; for reading an artifact, set its input from `variant.artifacts.get(SingleArtifact.MERGED_MANIFEST)`, which supplies the artifact lazily and carries its producer dependency. To modify an artifact, connect a `TaskProvider` with `variant.artifacts.use(...).wiredWithFiles(...).toTransform(...)` when that artifact supports transformation. Do not guess AGP task names or paths under `build/intermediates`. Registration alone does not make the task run during `assemble`.
+
 ## Dependencies
 
 ### How do `api` and `implementation` differ?

@@ -63,6 +63,10 @@ demoDebug > debug > demo > main
 
 Используй `matchingFallbacks`, если у приложения и библиотеки одинаковый flavor dimension, но разные имена flavors. Используй `missingDimensionStrategy`, если у библиотеки есть дополнительный flavor dimension, которого нет у приложения. Эти API решают разные виды несоответствий и не взаимозаменяемы.
 
+### Как подключить собственную задачу к артефактам Android-сборки через AGP Variant API?
+
+В `androidComponents.onVariants` (при необходимости с селектором) зарегистрируйте задачу для каждого нужного варианта. Объявите её входы и выходы; для чтения артефакта задайте вход через `variant.artifacts.get(SingleArtifact.MERGED_MANIFEST)`: провайдер лениво передаёт артефакт и зависимость от производящей задачи. Для изменения артефакта подключите `TaskProvider` через `variant.artifacts.use(...).wiredWithFiles(...).toTransform(...)`, если артефакт поддерживает преобразование. Не угадывайте имена задач AGP и пути в `build/intermediates`. Одна регистрация не запускает задачу при `assemble`.
+
 ## Зависимости
 
 ### Чем отличаются `api` и `implementation`?
