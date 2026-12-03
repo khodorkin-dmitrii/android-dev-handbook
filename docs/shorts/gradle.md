@@ -119,7 +119,7 @@ Measure the same representative build and variant before changing settings. Use 
 
 Configuration normally happens before task execution and can affect every Gradle invocation, even when the requested task does not need that work. Eager file access, dependency resolution, network calls, or external processes should be avoided during configuration; prefer lazy APIs and model real work as tasks.
 
-Expose task inputs and outputs through Gradle properties and annotations such as `@Input`, `@InputFiles`, `@OutputFile`, and `@OutputDirectory`. When the work is deterministic and all relevant state is declared, Gradle can skip the task as up to date. Build-cache reuse additionally requires cacheable and deterministic task behavior.
+Expose every value and file that affects the result through Gradle properties annotated with `@Input`, `@InputFile`/`@InputFiles`, and suitable path sensitivity; declare all generated files with `@OutputFile` or `@OutputDirectory`. This lets Gradle mark a task `UP-TO-DATE` when inputs and outputs have not changed. To reuse results from the build cache, opt a custom task type in with `@CacheableTask` and ensure its outputs are reproducible and relocatable; undeclared inputs or outputs make reuse unreliable.
 
 ### When should shared module configuration be moved into a convention plugin?
 

@@ -29,6 +29,40 @@ Gradle - универсальный движок сборки, а AGP - плаг
 
 Используй ту же команду и вариант сборки, при которых заметил неожиданную задачу. `--dry-run` не показывает, выполнились ли бы её действия при обычной сборке.
 
+### Входы, выходы и кэширование собственной задачи
+
+Объявляй все значения, влияющие на результат, входами задачи (`Property<T>` с `@Input`); для файлов используй `@InputFile` или `@InputFiles` и подходящую нормализацию `@PathSensitive`. Генерируемые файлы и каталоги объявляй через `@OutputFile` или `@OutputDirectory`. Например, в `build.gradle.kts`:
+
+```kotlin
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.CacheableTask
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.TaskAction
+
+@CacheableTask
+abstract class GenerateLabel : DefaultTask() {
+    @get:Input abstract val label: Property<String>
+    @get:OutputFile abstract val outputFile: RegularFileProperty
+
+    @TaskAction
+    fun generate() {
+        val file = outputFile.get().asFile
+        file.parentFile.mkdirs()
+        file.writeText(label.get())
+    }
+}
+
+tasks.register<GenerateLabel>("generateLabel") {
+    label.set("demo")
+    outputFile.set(layout.buildDirectory.file("generated/label.txt"))
+}
+```
+
+Если входы и выходы не изменились в текущем рабочем каталоге, Gradle может пропустить задачу со статусом `UP-TO-DATE`. При включённом build cache попадание в кэш позволяет восстановить результат со статусом `FROM-CACHE`. Собственные типы задач по умолчанию не кэшируются: `@CacheableTask` включает кэширование для этого типа, но применяй её только при полном объявлении входов и выходов и воспроизводимом, переносимом результате. Не используй скрытые входы, например текущее время или необъявленные переменные окружения.
+
 ## Структура проекта и репозитории
 
 Типичный проект на Kotlin DSL содержит:
@@ -228,7 +262,7 @@ Wrapper загружает версию из `gradle-wrapper.properties`, поэ
 
 Полезные принципы:
 
-- явно объявляй входы и выходы задач, чтобы работали up-to-date checks и кэширование;
+- объявляй входы и выходы задач для up-to-date checks; включай build cache для собственного типа задачи только при воспроизводимых, переносимых результатах;
 - используй build cache для повторного применения результатов задач, а configuration cache - результатов конфигурации: это разные механизмы;
 - избегай ненужных `clean`-сборок, динамических версий зависимостей и постоянно меняющихся сгенерированных файлов;
 - применяй ленивые Gradle API и не выполняй тяжёлую работу при конфигурации;

@@ -146,14 +146,14 @@ Statuses: `TODO` — not reviewed yet; `COVERED` — already answered well in th
 
 1. Last Gradle tracker update: 2026-12-03
 1. Total questions tracked: 22
-1. Reviewed: 19
-1. TODO: 3
+1. Reviewed: 20
+1. TODO: 2
 
 | Status | Total |
 |---|---:|
 | `COVERED` | 12 |
-| `PREPARED` | 7 |
-| `TODO` | 3 |
+| `PREPARED` | 8 |
+| `TODO` | 2 |
 
 After `PREPARED` changes are integrated into the Handbook, rerun the Handbook metrics scripts. Refresh this snapshot whenever a Gradle Tracker status changes.
 
@@ -176,6 +176,6 @@ After `PREPARED` changes are integrated into the Handbook, rerun the Handbook me
 1. **COVERED**, 2026-12-02, Why can a change in one module cause other modules to rebuild, and how would you investigate it?, Answered in both versions of `shorts/gradle.md`; no article changes needed.
 1. **COVERED**, 2026-12-03, How would you identify a build bottleneck before changing Gradle settings?, Answered in both versions of `shorts/gradle.md` and `android/gradle-build-system.md`; no article changes needed.
 1. **PREPARED**, 2026-12-03, Why does expensive work during the configuration phase slow down builds?, Clarified in both versions of `android/gradle-build-system.md` that configuration work slows invocations that perform it, while a configuration-cache hit can skip the phase.
-2. **TODO**, —, How would you define a custom task's inputs and outputs so Gradle can skip or cache its work?, —
+1. **PREPARED**, 2026-12-03, How would you define a custom task's inputs and outputs so Gradle can skip or cache its work?, Clarified input and output declarations, path sensitivity, and `@CacheableTask` in both versions of `shorts/gradle.md`; added a Kotlin DSL example and explained `UP-TO-DATE` versus `FROM-CACHE` in both versions of `android/gradle-build-system.md`.
 1. **TODO**, —, When should shared module configuration be moved into a convention plugin?, —
 1. **TODO**, —, How would you connect a custom task to Android build artifacts using the AGP Variant API?, —

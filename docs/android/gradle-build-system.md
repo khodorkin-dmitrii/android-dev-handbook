@@ -29,6 +29,40 @@ To investigate a task, answer two separate questions:
 
 Use the same command and build variant that triggered the unexpected task. `--dry-run` cannot tell you whether its actions would have been up to date in a real build.
 
+### Custom task inputs, outputs, and caching
+
+Declare every value that affects the result as a task input (`Property<T>` with `@Input`); use `@InputFile` or `@InputFiles` and appropriate `@PathSensitive` normalization for file inputs. Declare generated files or directories with `@OutputFile` or `@OutputDirectory`. For example, in `build.gradle.kts`:
+
+```kotlin
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.CacheableTask
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.TaskAction
+
+@CacheableTask
+abstract class GenerateLabel : DefaultTask() {
+    @get:Input abstract val label: Property<String>
+    @get:OutputFile abstract val outputFile: RegularFileProperty
+
+    @TaskAction
+    fun generate() {
+        val file = outputFile.get().asFile
+        file.parentFile.mkdirs()
+        file.writeText(label.get())
+    }
+}
+
+tasks.register<GenerateLabel>("generateLabel") {
+    label.set("demo")
+    outputFile.set(layout.buildDirectory.file("generated/label.txt"))
+}
+```
+
+When inputs and outputs are unchanged in the current workspace, Gradle can skip the task as `UP-TO-DATE`. With the build cache enabled, a cache hit can restore its output as `FROM-CACHE`. Custom task types are not cacheable by default: `@CacheableTask` opts this type in, but only use it when all relevant inputs and outputs are declared and the output is reproducible and relocatable. Avoid hidden inputs such as the current time or undeclared environment variables.
+
 ## Project structure and repositories
 
 A typical Kotlin DSL project contains:
@@ -228,7 +262,7 @@ Optimize measured bottlenecks rather than relying on folklore. Build scans, Grad
 
 Useful principles:
 
-- keep task inputs and outputs explicit so up-to-date checks and caching work;
+- declare task inputs and outputs for up-to-date checks; opt custom task types into build-cache reuse only when their outputs are reproducible and relocatable;
 - use the build cache to reuse task outputs and the configuration cache to reuse configuration results - they solve different problems;
 - avoid unnecessary `clean` builds, dynamic dependency versions, and changing generated files;
 - prefer lazy Gradle APIs and do no expensive work while configuring the build;
