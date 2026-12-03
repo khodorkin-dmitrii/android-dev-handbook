@@ -16,7 +16,7 @@ A Gradle invocation has three main phases:
 
 Code that configures a task runs when Gradle configures that task; a task action such as `doLast {}` or `@TaskAction` runs during execution if the task actually runs. With lazy task registration, an unrelated task may never be configured. A configuration-cache hit can also reuse the task graph without rerunning the configuration phase.
 
-This distinction matters for performance. Reading files, resolving values eagerly, or running external processes during configuration makes every invocation slower and can break configuration-cache compatibility. Custom work should normally be modeled as tasks with declared inputs and outputs.
+This distinction matters for performance. Expensive work during configuration slows any invocation that configures it, even when the requested task does not need that work. A configuration-cache hit can skip the phase, but changed configuration inputs cause it to run again. Defer work with lazy APIs and model build operations as tasks with declared inputs and outputs.
 
 ## Tasks and execution diagnostics
 

@@ -66,9 +66,9 @@ _Last updated: {{LAST_UPDATED}}_
 
 | Metric | English | Russian |
 |---|---:|---:|
-| Domains | 16 | 16 |
-| Pages | 112 | 112 |
-| Sections | 545 | 545 |
-| Topics | 444 | 444 |
-| Words | 90204 | 83722 |
+| Domains | 17 | 17 |
+| Pages | 114 | 114 |
+| Sections | 559 | 559 |
+| Topics | 598 | 598 |
+| Words | 96733 | 89263 |
 <!-- END GENERATED HANDBOOK STATS -->
