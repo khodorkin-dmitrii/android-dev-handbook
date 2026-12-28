@@ -323,7 +323,7 @@ Structured concurrency связывает coroutines с конкретным sco
 
 ### Чем `coroutineScope` отличается от `supervisorScope`?
 
-В `coroutineScope` ошибка одного child обычно отменяет остальных. В `supervisorScope` дочерние задачи изолированы и могут обрабатывать ошибки независимо.
+В `coroutineScope` сбой одного ребёнка, не связанный с отменой, отменяет остальных. `supervisorScope` изолирует сбои непосредственных детей, но отмена вызывающей корутины по-прежнему отменяет их всех. Исключение в самом блоке отменяет детей и передаётся вызывающему коду. Supervision не обрабатывает исключения за вас. См. [Coroutine Scopes & Cancellation](../coroutines-flow/scopes-cancellation.md).
 
 ### Как работает cancellation?
 

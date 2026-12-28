@@ -307,6 +307,8 @@ suspend fun loadImageBytes(path: String): ByteArray =
 
 After the block finishes, execution resumes in the previous context.
 
+Pass a dispatcher or other context elements without replacing `Job`. `withContext(SupervisorJob())` does not provide `supervisorScope` semantics and breaks the inherited cancellation relationship. See the [job hierarchies and supervision examples](scopes-cancellation.md).
+
 `withContext` is not intended for launching several tasks in parallel. It waits for the block result. For parallel independent requests, usually use `coroutineScope` with `async` / `await`.
 
 A good pattern is to make a suspend function safe for its caller by moving the required blocking or CPU-heavy work inside the function:
@@ -354,6 +356,8 @@ Calling `async` without `await()` is usually a smell. If no result is needed, `l
 
 Through structured concurrency, child coroutines are tied to their parent scope. If one child fails, the parent can cancel the rest depending on the scope type.
 
+With an ordinary parent, a non-cancellation failure in `async` cancels that parent before anyone calls `await()`. Under supervision, `await()` exposes the failure without the child cancelling its siblings; an uncaught exception from `await()` can still fail the surrounding scope block. `launch` failures need handling inside the task or an appropriate unhandled-exception policy. See [exception ownership](scopes-cancellation.md).
+
 **In short:** `launch` returns `Job` for work without result; `async` returns `Deferred` for concurrent work with result via `await()`.
 
 ### Coroutine builders
@@ -368,7 +372,7 @@ Common builders and related scope functions:
 | `async`           | starts a child coroutine with a result                  |
 | `runBlocking`     | creates a coroutine scope and blocks the current thread |
 | `coroutineScope`  | creates a structured scope inside a suspend function    |
-| `supervisorScope` | creates a scope where child failures are isolated       |
+| `supervisorScope` | waits for children and isolates immediate child failures |
 | `withContext`     | switches context for a block and waits for the result   |
 
 `launch` and `async` start child coroutines inside a `CoroutineScope`.
@@ -389,7 +393,7 @@ Avoid `GlobalScope` and unmanaged custom scopes for screen work. A coroutine sho
 
 ### `runBlocking`
 
-`runBlocking` creates a coroutine scope and blocks the current thread until all coroutines inside it complete.
+`runBlocking` creates a coroutine scope and blocks the current thread until its block and structured children complete.
 
 It is a bridge from blocking code to suspend code:
 

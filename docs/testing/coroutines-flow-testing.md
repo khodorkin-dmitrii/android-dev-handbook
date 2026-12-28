@@ -36,7 +36,7 @@ fun `timer completes after one second`() = runTest {
 
 Use the narrowest operation that expresses the expectation. Calling `advanceUntilIdle()` everywhere can hide which step should complete the work.
 
-`runTest` controls only coroutines using its `TestCoroutineScheduler`. Real dispatchers, unmanaged scopes and threads remain outside virtual time and can make tests slow or flaky.
+`runTest` controls virtual time only for coroutines using its `TestCoroutineScheduler`. Work on real dispatchers or threads remains outside virtual time and can make tests slow or flaky. A custom scope can share a test dispatcher, but its lifetime still needs explicit management.
 
 ### Test dispatchers and one scheduler
 
@@ -69,6 +69,168 @@ If callers must know when launched work finishes, prefer a suspending API or ret
 Test failures as observable results: a returned error, thrown exception or error state. Use `assertFailsWith` for an exception contract and avoid catching exceptions only to make the test pass.
 
 For cancellation-sensitive code, cancel the job and verify the relevant cleanup or absence of later output. The code under test must cooperate with cancellation; CPU-heavy loops need suspension points or explicit checks such as `ensureActive()`.
+
+### Deterministic Job hierarchy checks
+
+These JUnit 4 tests cover the hierarchies in [Coroutine Scopes & Cancellation](../coroutines-flow/scopes-cancellation.md). Use matching `kotlinx-coroutines-core` and `kotlinx-coroutines-test` versions and JUnit 4.13.2 in test dependencies. This documentation repository has no Kotlin build or pinned coroutine version; the examples target kotlinx.coroutines 1.10.2 APIs.
+
+Every dispatcher shares `testScheduler`; `runCurrent()` starts the children before assertions or failure signals. `awaitCancellation()` keeps a task alive without real-time delays. Independent jobs and tasks are cancelled and joined in `finally`, even if an assertion fails.
+
+The deliberately failing `launch` with an independent supervisor reports to its handler. A direct child of `supervisorScope` also uses an explicit handler, and the tests assert the reported exception. In the `withContext` case, the scoped call rethrows the expected exception to `try/catch`. These handlers record terminal failures; they do not recover the failed coroutines. Do not install a `CoroutineExceptionHandler` on `TestScope` itself to hide failures. Unexpected exceptions must fail the test. See the [test module documentation](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-test/README.md).
+
+```kotlin
+import kotlinx.coroutines.*
+import kotlinx.coroutines.test.*
+import org.junit.Assert.*
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class HierarchyChecks {
+    @Test
+    fun independentJobSurvivesOwnerCancellation() = runTest {
+        val owner = Job()
+        val independent = Job()
+        val scope = CoroutineScope(owner + StandardTestDispatcher(testScheduler))
+        val task = scope.launch(independent) { awaitCancellation() }
+        try {
+            runCurrent()
+            assertTrue(independent.children.any { it === task })
+            owner.cancelAndJoin()
+            runCurrent()
+            assertTrue(task.isActive)
+        } finally {
+            task.cancelAndJoin()
+            independent.cancelAndJoin()
+            owner.cancelAndJoin()
+        }
+    }
+
+    @Test
+    fun inheritedJobIsCancelledWithOwner() = runTest {
+        val owner = Job()
+        val scope = CoroutineScope(owner + StandardTestDispatcher(testScheduler))
+        val task = scope.launch { awaitCancellation() }
+        try {
+            runCurrent()
+            assertTrue(owner.children.any { it === task })
+            owner.cancelAndJoin()
+            assertTrue(task.isCancelled)
+            assertTrue(task.isCompleted)
+        } finally {
+            task.cancelAndJoin()
+            owner.cancelAndJoin()
+        }
+    }
+
+    @Test
+    fun supervisorArgumentDoesNotIsolateGrandchildren() = runTest {
+        val owner = Job()
+        val independent = SupervisorJob()
+        val scope = CoroutineScope(owner + StandardTestDispatcher(testScheduler))
+        val expected = IllegalStateException("expected")
+        val errors = mutableListOf<Throwable>()
+        val handler = CoroutineExceptionHandler { _, error -> errors += error }
+        val fail = CompletableDeferred<Unit>()
+        lateinit var sibling: Job
+        val outer = scope.launch(independent + handler) {
+            sibling = launch { awaitCancellation() }
+            launch { fail.await(); throw expected }
+        }
+        try {
+            runCurrent()
+            assertTrue(sibling.isActive)
+            assertTrue(independent.children.any { it === outer })
+            assertTrue(outer.children.any { it === sibling })
+            fail.complete(Unit)
+            runCurrent()
+            assertTrue(outer.isCancelled)
+            assertTrue(sibling.isCancelled)
+            assertTrue(independent.isActive)
+            assertTrue(owner.isActive)
+            assertEquals(listOf(expected), errors)
+        } finally {
+            outer.cancelAndJoin()
+            independent.cancelAndJoin()
+            owner.cancelAndJoin()
+            fail.cancel()
+        }
+    }
+
+    @Test
+    fun supervisorScopeIsolatesImmediateChildFailure() = runTest {
+        val expected = IllegalStateException("expected")
+        val errors = mutableListOf<Throwable>()
+        val handler = CoroutineExceptionHandler { _, error -> errors += error }
+        val fail = CompletableDeferred<Unit>()
+        lateinit var failed: Job
+        lateinit var sibling: Job
+        val parent = launch {
+            supervisorScope {
+                failed = launch(handler) { fail.await(); throw expected }
+                sibling = launch { awaitCancellation() }
+            }
+        }
+        try {
+            runCurrent()
+            assertTrue(sibling.isActive)
+            fail.complete(Unit)
+            runCurrent()
+            assertTrue(failed.isCancelled)
+            assertTrue(sibling.isActive)
+            assertTrue(parent.isActive)
+            assertEquals(listOf(expected), errors)
+            parent.cancelAndJoin()
+            assertTrue(sibling.isCancelled)
+        } finally {
+            parent.cancelAndJoin()
+            fail.cancel()
+        }
+    }
+
+    @Test
+    fun cancellingCallerCancelsBothSupervisedChildren() = runTest {
+        val children = mutableListOf<Job>()
+        val parent = launch {
+            supervisorScope {
+                repeat(2) { children += launch { awaitCancellation() } }
+            }
+        }
+        try {
+            runCurrent()
+            assertEquals(2, children.size)
+            assertTrue(children.all { it.isActive })
+            parent.cancelAndJoin()
+            assertTrue(children.all { it.isCancelled && it.isCompleted })
+        } finally {
+            parent.cancelAndJoin()
+        }
+    }
+
+    @Test
+    fun withContextSupervisorDoesNotIsolateChildren() = runTest {
+        val independent = SupervisorJob()
+        val expected = IllegalStateException("expected")
+        lateinit var sibling: Job
+        try {
+            try {
+                withContext(independent) {
+                    sibling = launch(start = CoroutineStart.UNDISPATCHED) {
+                        awaitCancellation()
+                    }
+                    launch { throw expected }
+                }
+                fail("withContext must throw")
+            } catch (error: IllegalStateException) {
+                assertSame(expected, error)
+            }
+            assertTrue(sibling.isCancelled)
+            assertTrue(independent.isActive)
+        } finally {
+            independent.cancelAndJoin()
+        }
+    }
+}
+```
 
 ## Testing Flow
 

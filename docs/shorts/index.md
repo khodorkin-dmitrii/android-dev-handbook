@@ -323,7 +323,7 @@ Structured concurrency ties coroutines to a specific scope and lifecycle. A pare
 
 ### What is the difference between `coroutineScope` and `supervisorScope`?
 
-In `coroutineScope`, a failure in one child usually cancels the other children. In `supervisorScope`, child tasks are isolated and can handle failures independently.
+In `coroutineScope`, a non-cancellation failure in one child cancels the other children. `supervisorScope` isolates failures of immediate children, but cancellation of the caller still cancels them all. An exception in its own block cancels its children and is rethrown. Supervision does not handle exceptions for you. See [Coroutine Scopes & Cancellation](../coroutines-flow/scopes-cancellation.md).
 
 ### How does cancellation work?
 

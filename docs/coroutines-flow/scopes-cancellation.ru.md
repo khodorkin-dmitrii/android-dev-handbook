@@ -11,8 +11,9 @@ Coroutine должна запускаться в scope, который совп�
 - `viewModelScope` - состояние экрана и user actions, которыми владеет `ViewModel`;
 - `lifecycleScope` - работа, которой владеет `Activity` или `Fragment`;
 - `repeatOnLifecycle` / lifecycle-aware collection - UI collection, которая должна стартовать и останавливаться вместе с lifecycle state;
-- `coroutineScope` - child work, которой владеет текущая suspend operation;
-- `WorkManager` - deferrable work, которая должна жить дольше UI.
+- `coroutineScope` / `supervisorScope` - дочерние задачи текущей suspend-операции; оба ждут завершения блока и его детей;
+- явно управляемый application/external scope - работа, принадлежащая компоненту с более долгим временем жизни;
+- `WorkManager` - отложенная работа, для которой нужно сохранять планирование за пределами жизни текущего процесса.
 
 Не выбирайте scope только потому, что к нему легко обратиться. Lifetime определяет owner.
 
@@ -47,7 +48,7 @@ class ProfileViewModel(
 
 ## Structured concurrency
 
-Structured concurrency означает, что child coroutines запускаются внутри parent scope. Parent может ждать их завершения, отменять их и предсказуемо распространять ошибки.
+Structured concurrency связывает дочерние корутины с родительской операцией. Родитель ждёт завершения своих структурированных детей, отмена распространяется вниз, а распространение сбоев определяется иерархией job.
 
 Это не даёт async work “утекать” за пределы владельца. Если screen, request или use case завершён, связанная child work тоже должна завершиться или отмениться.
 
@@ -63,7 +64,7 @@ suspend fun loadDashboard(): Dashboard = coroutineScope {
 }
 ```
 
-В `coroutineScope`, если один child падает, sibling coroutines отменяются, а ошибка уходит выше. Для all-or-nothing работы это обычно правильное поведение.
+В `coroutineScope` сбой ребёнка с исключением, отличным от `CancellationException`, отменяет остальных детей, а ошибка передаётся выше. Для all-or-nothing работы это обычно правильное поведение.
 
 `GlobalScope` в Android обычно считается smell: у coroutine нет понятного owner, её сложнее отменять, тестировать и анализировать.
 
@@ -98,27 +99,134 @@ fun onQueryChanged(query: String) {
 
 Для поиска на Flow такое поведение часто чище выражается через `flatMapLatest`.
 
+### Передача `Job` в `launch`
+
+У элементов контекста уникальные ключи. В `scope.launch(Job())` переданный `Job` заменяет унаследованный родительский `Job`; затем builder создаёт собственный `Job` корутины как ребёнка переданного job. Новый `Job()` или `SupervisorJob()` без родителя не связан с исходным scope.
+
+```text
+scope Job                         independent Job() / SupervisorJob()
+  (no link to the new launch)        +-- launch Job (ordinary)
+                                          +-- child A
+                                          +-- child B
+```
+
+Такой код ошибочен, если работа должна прекращаться вместе с экраном:
+
+```kotlin
+val detachedParent = Job()
+val task = viewModelScope.launch(detachedParent) {
+    repository.refresh()
+}
+// Clearing the ViewModel does not cancel task through its Job hierarchy.
+// Whoever creates detachedParent must manage its lifetime.
+task.cancel()
+detachedParent.cancel()
+```
+
+Для работы, принадлежащей экрану, сохраните унаследованного родителя:
+
+```kotlin
+val task = viewModelScope.launch {
+    repository.refresh()
+}
+// Clearing the ViewModel cancels task and its structured children.
+```
+
+Явно переданный job не обязательно приводит к утечке памяти. Риск в том, что работа продолжится дольше необходимого и будет удерживать ресурсы или ссылки на экран. Конечная задача может завершиться сама. `Job(parentJob)` сохраняет отмену сверху от указанного родителя, но добавляет job с ручным управлением: после завершения детей он не завершается автоматически, его владелец должен вызвать `complete()` или `cancel()`. Для обычных дочерних задач предпочтительнее унаследованный job. См. [контракт Job](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/).
+
+`launch(SupervisorJob())` тоже создаёт обычный job для `launch`. Сбой child A отменит эту launch-корутину и child B. Изолированы только **непосредственные** дети supervisor, а не его внуки на схеме. Независимый supervisor переживёт сбой `launch` и требует явного завершения. Дополнительный job корутины виден в [реализации builders](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-core/common/src/Builders.common.kt).
+
 ## `coroutineScope` vs `supervisorScope`
 
-Используйте `coroutineScope`, когда child tasks относятся к одной all-or-nothing operation. Ошибка одного child отменяет остальные.
+Используйте `coroutineScope`, когда дочерние задачи относятся к одной all-or-nothing операции. Сбой одного ребёнка, не связанный с отменой, отменяет остальных.
 
 Используйте `supervisorScope`, когда child tasks независимы и допустим partial success.
 
 ```kotlin
 suspend fun loadBlocks(): Blocks = supervisorScope {
-    val news = async { runCatching { api.getNews() } }
-    val banners = async { runCatching { api.getBanners() } }
+    val news = async { api.getNews() }
+    val banners = async { api.getBanners() }
 
     Blocks(
-        news = news.await().getOrDefault(emptyList()),
-        banners = banners.await().getOrDefault(emptyList()),
+        news = try { news.await() } catch (e: IOException) { emptyList() },
+        banners = try { banners.await() } catch (e: IOException) { emptyList() },
     )
 }
 ```
 
-`supervisorScope` не означает “игнорировать exceptions”. Он только меняет propagation ошибок между children. Ошибку каждого child всё равно нужно обработать явно, если она не должна потеряться.
+Здесь операция принадлежит вызывающей корутине и ждёт оба запроса. Только ожидаемый `IOException` превращается в резервное значение; отмена распространяется дальше. Обычный `runCatching` перехватывает и `CancellationException`, поэтому нельзя незаметно превращать отмену в успешный результат.
 
-`SupervisorJob` даёт похожую supervision-семантику на уровне `Job`. Android `viewModelScope` использует supervision внутри, поэтому падение одной child coroutine не должно отменить весь `ViewModel` scope. Но это всё равно не заменяет error handling.
+Supervision изолирует распространение сбоев, а не поглощает исключения. Сбой одного непосредственного ребёнка с исключением, отличным от `CancellationException`, не отменяет supervisor и остальных его детей. Обычная отмена ребёнка не приводит к сбою родителя и при обычном `Job`. Отмена родителя по-прежнему отменяет его потомков. См. [контракт SupervisorJob](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-core/common/src/Supervisor.kt).
+
+Android `viewModelScope` по умолчанию использует supervision. Сбои его непосредственных детей изолированы друг от друга, но для необработанных исключений всё равно нужна политика обработки: они могут привести к падению приложения.
+
+### Почему `withContext(SupervisorJob())` ведёт себя иначе
+
+`withContext` создаёт scoped-корутину с обычным распространением сбоев детей. Замена её родительского job не превращает саму корутину в supervisor:
+
+```text
+withContext(SupervisorJob()):
+caller Job                        independent SupervisorJob()
+  (waits for the call)               +-- withContext Job (ordinary scoped coroutine)
+                                          +-- child A
+                                          +-- child B
+
+supervisorScope:
+caller Job
+  +-- supervisorScope Job (supervisor, scoped coroutine)
+        +-- child A
+        +-- child B
+```
+
+В первом случае сбой child A отменяет корутину `withContext` и child B. Вызов ждёт очистки, затем выбрасывает исключение вызывающему коду; независимый supervisor его не обрабатывает. Отмена вызывающей корутины не достигает этого блока через иерархию job. При смене dispatcher отмена дополнительно может проявиться при возврате к вызывающему коду. Замена job не является поддерживаемым подходом для нового кода; см. [withContext](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/with-context.html).
+
+Вместо этого задайте структурированную границу supervision:
+
+```kotlin
+// Incorrect isolation: withContext(SupervisorJob()) { ... }
+suspend fun refreshIndependentBlocks() = supervisorScope {
+    launch {
+        try {
+            refreshNews()
+        } catch (e: IOException) {
+            showNewsError(e)
+        }
+    }
+    launch { refreshBanners() }
+}
+```
+
+Операцией владеет вызывающая корутина. Первый ребёнок обрабатывает ожидаемую I/O-ошибку, второй продолжает работу. Для неожиданных исключений в `launch` нужна отдельная политика обработки. Отмена вызывающей корутины отменяет supervisor и обоих детей. Исключение в самом блоке `supervisorScope` отменяет его детей и передаётся вызывающему коду. Например, к этому приводит неперехваченное исключение из `await()` внутри блока. Обе scoped-функции ждут завершения детей, включая очистку при отмене, до возврата. См. [supervisorScope](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/supervisor-scope.html).
+
+### `launch`, `async` и ответственность за исключения
+
+- `launch` не возвращает результат, содержащий исключение. При обычном родителе сбой распространяется вверх. У корневой корутины или непосредственного ребёнка supervisor необработанное исключение попадает в `CoroutineExceptionHandler` либо в платформенный механизм необработанных исключений. `join()` только ждёт и не выбрасывает исключение завершившейся задачи.
+- `async` сохраняет исключение в `Deferred`; `await()` выбрасывает его. При обычном родителе сбой также немедленно отменяет родителя, ещё до `await()`. Перехват только вокруг `await()` не отменяет уже произошедшую отмену. При supervising parent ожидаемые ошибки обрабатывают на `await()` либо внутри ребёнка.
+- `CoroutineExceptionHandler` получает иначе необработанные исключения уже завершившихся корутин. Он не может возобновить упавшую корутину или восстановить отменённых siblings. Он не заменяет `try/catch`, не обрабатывает результаты `async`, а handler на обычном ребёнке не останавливает распространение сбоя к родителю.
+
+Обрабатывайте ошибки, после которых можно продолжать работу, внутри задачи либо вокруг scoped suspend-вызова. Для итогового сообщения об ошибке устанавливайте handler на подходящей границе корневого или supervised `launch`. Обычный `CancellationException` не передаётся как необработанный сбой. См. [обработку исключений](https://kotlinlang.org/docs/exception-handling.html) и [контракт handler](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-exception-handler/).
+
+### Работа, которая переживает текущий вызов
+
+Выберите явного владельца вместо добавления `Job()` в builder. Например, передайте scope, которым управляет компонент приложения или владелец сессии:
+
+```kotlin
+class RefreshOwner(
+    dispatcher: CoroutineDispatcher,
+    reportFailure: (Throwable) -> Unit,
+) : AutoCloseable {
+    private val job = SupervisorJob()
+    private val handler = CoroutineExceptionHandler { _, error -> reportFailure(error) }
+    val scope = CoroutineScope(job + dispatcher + handler)
+
+    override fun close() { job.cancel() }
+}
+
+fun scheduleRefresh(externalScope: CoroutineScope): Job =
+    externalScope.launch { refreshCache() }
+```
+
+Компонент хранит `RefreshOwner`, вызывает `close()` в конце своего времени жизни и задаёт политику сообщения об ошибках. Возвращённый job позволяет отдельно отменить задачу или дождаться её через `join()`. Текущий вызывающий код этой задачей не владеет: его отмена не отменяет внешнюю задачу. Используйте `coroutineScope` / `supervisorScope`, если операция должна владеть детьми и ждать их. Scope приложения живёт только в текущем процессе и не гарантирует завершения после его уничтожения; для сохраняемого планирования используйте [WorkManager](../android/background-work-system-behavior.md). `GlobalScope` не является стандартным исправлением. См. [рекомендации Android по корутинам](https://developer.android.com/kotlin/coroutines/coroutines-best-practices).
 
 ## `viewModelScope`
 
@@ -271,4 +379,5 @@ val config = withTimeoutOrNull(10_000) {
 - [Flow Basics](flow-basics.md)
 - [Channels](channels.md)
 - [Lifecycle-aware Collection](lifecycle-aware-collection.md)
+- [Тестирование Coroutines и Flow](../testing/coroutines-flow-testing.md)
 - [UI State Architecture](../architecture/ui-state.md)
