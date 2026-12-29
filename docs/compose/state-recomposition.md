@@ -76,6 +76,9 @@ Calling `{ stateFlow.value }` during composition only retrieves the flow's curre
 
 This example deliberately updates only the flow, without changing any other Compose state:
 
+<details markdown="1">
+<summary>Imports</summary>
+
 ```kotlin
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Button
@@ -84,7 +87,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+```
 
+</details>
+
+```kotlin
 @Composable
 fun BrokenFlowCounter() {
     val count = remember { MutableStateFlow(0) }
@@ -106,10 +113,17 @@ After a click, the flow changes, but that update does not invalidate `CounterLab
 
 On Android, collect at the route/container boundary and pass a value to the UI component:
 
+<details markdown="1">
+<summary>Imports</summary>
+
 ```kotlin
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+```
 
+</details>
+
+```kotlin
 @Composable
 fun FlowCounterRoute() {
     val count = remember { MutableStateFlow(0) }
@@ -126,15 +140,22 @@ fun CounterContent(count: Int, onIncrement: () -> Unit) {
 }
 ```
 
-The second snippet reuses the first snippet's UI/runtime imports. The locally remembered flow keeps the demonstration self-contained; production screen state can come from a `ViewModel`. Collection writes emitted values into Compose `State`, whose read through `by` is tracked during composition. Collection is active at `STARTED` or above by default. Dependency, imports and platform guidance are in [Lifecycle-aware Collection](../coroutines-flow/lifecycle-aware-collection.md).
+The corrected example also uses the first example's UI/runtime imports. The locally remembered flow keeps the demonstration self-contained; production screen state can come from a `ViewModel`. Collection writes emitted values into Compose `State`, whose read through `by` is tracked during composition. Collection is active at `STARTED` or above by default. Dependency, imports and platform guidance are in [Lifecycle-aware Collection](../coroutines-flow/lifecycle-aware-collection.md).
 
 ### A lambda that reads Compose `State`
 
 Passing a lambda does not inherently prevent observation. Reuse `CounterLabel` above with a Compose state holder:
 
+<details markdown="1">
+<summary>Imports</summary>
+
 ```kotlin
 import androidx.compose.runtime.mutableStateOf
+```
 
+</details>
+
+```kotlin
 @Composable
 fun ComposeStateCounter() {
     val count = remember { mutableStateOf(0) }

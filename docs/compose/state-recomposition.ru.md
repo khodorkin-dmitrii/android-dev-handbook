@@ -76,6 +76,9 @@ items = items + "New item"
 
 Этот пример намеренно обновляет только поток, не меняя другое Compose state:
 
+<details markdown="1">
+<summary>Импорты</summary>
+
 ```kotlin
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Button
@@ -84,7 +87,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+```
 
+</details>
+
+```kotlin
 @Composable
 fun BrokenFlowCounter() {
     val count = remember { MutableStateFlow(0) }
@@ -106,10 +113,17 @@ fun CounterLabel(readCount: () -> Int) {
 
 В Android собирайте поток на уровне route/container и передавайте значение UI-компоненту:
 
+<details markdown="1">
+<summary>Импорты</summary>
+
 ```kotlin
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+```
 
+</details>
+
+```kotlin
 @Composable
 fun FlowCounterRoute() {
     val count = remember { MutableStateFlow(0) }
@@ -126,15 +140,22 @@ fun CounterContent(count: Int, onIncrement: () -> Unit) {
 }
 ```
 
-Второй фрагмент использует UI/runtime imports из первого. Локальный поток в `remember` делает демонстрацию самостоятельной; в приложении состояние экрана может поступать из `ViewModel`. Collection записывает полученные значения в Compose `State`, чтение которого через `by` отслеживается во время composition. По умолчанию collection активен при `STARTED` и выше. Зависимость, imports и рекомендации по платформам приведены в [Lifecycle-aware Collection](../coroutines-flow/lifecycle-aware-collection.md).
+Исправленный пример также использует UI/runtime imports из первого примера. Локальный поток в `remember` делает демонстрацию самостоятельной; в приложении состояние экрана может поступать из `ViewModel`. Collection записывает полученные значения в Compose `State`, чтение которого через `by` отслеживается во время composition. По умолчанию collection активен при `STARTED` и выше. Зависимость, imports и рекомендации по платформам приведены в [Lifecycle-aware Collection](../coroutines-flow/lifecycle-aware-collection.md).
 
 ### Лямбда, читающая Compose `State`
 
 Передача лямбды сама по себе не мешает наблюдению. Используем тот же `CounterLabel`, но с Compose state holder:
 
+<details markdown="1">
+<summary>Импорты</summary>
+
 ```kotlin
 import androidx.compose.runtime.mutableStateOf
+```
 
+</details>
+
+```kotlin
 @Composable
 fun ComposeStateCounter() {
     val count = remember { mutableStateOf(0) }
