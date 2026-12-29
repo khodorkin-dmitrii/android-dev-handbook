@@ -8,11 +8,26 @@ Lifecycle-aware collection нужна, чтобы UI собирал данные
 
 `collectAsStateWithLifecycle()` - рекомендуемый Android Compose API для преобразования `Flow` в Compose `State` с учётом `Lifecycle`. Он предоставляется библиотекой `lifecycle-runtime-compose`.
 
+В справочнике не закреплены версии AndroidX. Ниже конкретный пример зависимости для Android-модуля; согласуйте её с совместимой версией Lifecycle в приложении, а не считайте общей версией этого репозитория:
+
+```kotlin
+dependencies {
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
+}
+```
+
+```kotlin
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+```
+
 Для `StateFlow` текущее значение используется автоматически:
 
 ```kotlin
 val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 ```
+
+Collection записывает обновления в Compose `State`. Чтение этого state во время composition регистрируется snapshot-системой; прямое чтение `viewModel.uiState.value`, даже внутри стабильной лямбды, не собирает поток и не создаёт такого наблюдения. Предпочитайте collection на уровне route/container с передачей значения UI-компоненту. См. [ошибочный и исправленный счётчики](../compose/state-recomposition.md).
 
 Для обычного `Flow` нужно передать начальное значение:
 
@@ -25,6 +40,8 @@ val items by viewModel.items.collectAsStateWithLifecycle(
 По умолчанию collection работает, пока lifecycle находится как минимум в состоянии `STARTED`. При переходе ниже этого состояния collecting coroutine отменяется, а когда lifecycle снова становится активным, collection запускается заново. После перезапуска `StateFlow` сразу передаёт последнее значение.
 
 Используйте `collectAsStateWithLifecycle()` для наблюдаемого состояния экрана. Обычный `collectAsState()` не учитывает lifecycle и подходит главным образом для платформонезависимого Compose-кода или потоков, чей lifetime уже контролируется другим способом.
+
+Рекомендация и зависимость здесь относятся к Android UI. Для Compose Multiplatform выбирайте collection и lifecycle-интеграцию с учётом реальных targets и версий библиотек; не переносите зависимость Android-модуля в общий код механически. См. [адаптеры состояния](https://developer.android.com/develop/ui/compose/state#other-supported-types-of-state), [версии Lifecycle](https://developer.android.com/jetpack/androidx/releases/lifecycle) и [реализацию collection](https://github.com/androidx/androidx/blob/androidx-main/lifecycle/lifecycle-runtime-compose/src/commonMain/kotlin/androidx/lifecycle/compose/FlowExt.kt).
 
 Не используйте сбор state для одноразовых команд только ради удобства. State может быть повторно получен после пересоздания UI, поэтому для навигации и snackbar нужно явно определить семантику доставки.
 

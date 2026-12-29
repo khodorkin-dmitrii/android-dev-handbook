@@ -8,11 +8,26 @@ Lifecycle-aware collection keeps UI subscriptions active only while the screen c
 
 `collectAsStateWithLifecycle()` is the recommended Android Compose API for converting a `Flow` into Compose `State` with `Lifecycle` awareness. It is provided by `lifecycle-runtime-compose`.
 
+This handbook does not pin AndroidX versions. A concrete dependency example for an Android module is shown below; align it with the application's compatible Lifecycle version rather than treating it as a repository-wide version:
+
+```kotlin
+dependencies {
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
+}
+```
+
+```kotlin
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+```
+
 For a `StateFlow`, the current value is used automatically:
 
 ```kotlin
 val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 ```
+
+Collection writes updates into Compose `State`. Reading that state during composition registers a snapshot read; a direct read of `viewModel.uiState.value`, even inside a stable lambda, does not collect the flow or establish this observation. Prefer collecting at a route/container boundary and passing the value to a UI component. See the [broken and corrected counter examples](../compose/state-recomposition.md).
 
 For a general `Flow`, provide an initial value:
 
@@ -25,6 +40,8 @@ val items by viewModel.items.collectAsStateWithLifecycle(
 Collection runs while the lifecycle is at least `STARTED` by default. When it drops below that state, the collecting coroutine is cancelled; when the lifecycle becomes active again, collection restarts. A `StateFlow` immediately supplies its latest value after restart.
 
 Use `collectAsStateWithLifecycle()` for observable screen state. Plain `collectAsState()` is lifecycle-agnostic and is mainly appropriate for platform-independent Compose code or flows whose lifetime is already controlled elsewhere.
+
+The recommendation and dependency here target Android UI. For Compose Multiplatform, choose collection and lifecycle integration supported by the actual targets and library versions; do not copy an Android module dependency into shared code mechanically. See [state adapters](https://developer.android.com/develop/ui/compose/state#other-supported-types-of-state), [Lifecycle releases](https://developer.android.com/jetpack/androidx/releases/lifecycle) and the [collection implementation](https://github.com/androidx/androidx/blob/androidx-main/lifecycle/lifecycle-runtime-compose/src/commonMain/kotlin/androidx/lifecycle/compose/FlowExt.kt).
 
 Do not use state collection for one-off commands merely because it is convenient. State can be replayed after recreation, so navigation and snackbar behavior requires an explicit delivery design.
 

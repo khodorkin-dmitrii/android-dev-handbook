@@ -100,6 +100,10 @@ fun Timeout(onTimeout: () -> Unit) {
 }
 ```
 
+Here `latestOnTimeout` delegates to a remembered state holder, so the effect reads the latest callback supplied by subsequent compositions without restarting its timer. `remember { onTimeout }` would keep the initial callback instead. Use `rememberUpdatedState` when an existing effect or retained callback must stay current, not as a general replacement for correct `remember` keys.
+
+This API does not subscribe to external sources. `rememberUpdatedState(stateFlow.value)` only receives another value when that composition executes again; it does not collect `StateFlow`. Use `collectAsStateWithLifecycle()` for Android UI state, then choose effect keys or `rememberUpdatedState` according to whether the effect should restart. See [stale captures and state observation](state-recomposition.md) and the [effect guidance](https://developer.android.com/develop/ui/compose/side-effects#rememberupdatedstate).
+
 `LaunchedEffect(Unit)` or `LaunchedEffect(true)` means "run for the lifetime of this call site". This is valid for cases like collecting a stable event stream, but it should be intentional.
 
 ```kotlin
@@ -301,7 +305,7 @@ Use it when input state changes more often than the UI should update, and the de
 ```kotlin
 @Composable
 fun MessagesList(listState: LazyListState) {
-    val showScrollToTop by remember {
+    val showScrollToTop by remember(listState) {
         derivedStateOf {
             listState.firstVisibleItemIndex > 0
         }
@@ -322,7 +326,7 @@ val fullName by remember {
 }
 ```
 
-That is overhead, not an optimization.
+That is overhead, not an optimization. If `firstName` and `lastName` are ordinary `String` parameters, this keyless `remember` also retains their initial values. Prefer computing `val fullName = "$firstName $lastName"` directly during composition. By contrast, the list example keys `remember` with `listState` so replacing the state holder does not retain the old one.
 
 **In short:** `derivedStateOf` reduces unnecessary recomposition only when the derived result changes less often than its inputs.
 

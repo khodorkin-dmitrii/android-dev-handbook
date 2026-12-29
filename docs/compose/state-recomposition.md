@@ -44,7 +44,7 @@ Compose tracks where observable state is read. When that state changes, Compose 
 
 ### Observable state and `mutableStateOf`
 
-`mutableStateOf` creates observable Compose `State`. When `value` changes, Compose invalidates places where this state was read and can start recomposition.
+`mutableStateOf` creates observable Compose `State`. A change considered different by its mutation policy invalidates observed reads. Reads during composition can schedule recomposition; reads during layout or drawing can invalidate those phases instead.
 
 It is usually used together with `remember`:
 
@@ -69,6 +69,86 @@ items = items + "New item"
 If local mutable collection state is intentional, use Compose snapshot-aware collections such as `mutableStateListOf`. For screen state from `ViewModel`, prefer immutable models and immutable collections or read-only lists with controlled ownership.
 
 **In short:** `mutableStateOf` is Compose-observable state; changing it triggers invalidation where it was read, but state ownership still matters.
+
+### A stable lambda does not make `StateFlow.value` observable
+
+Calling `{ stateFlow.value }` during composition only retrieves the flow's current value. It does not collect the flow or register a Compose snapshot state read. The lambda's stability, memoization and the identity or inferred stability of the `StateFlow` object do not change this. `StateFlow` notifies its **collectors**, not arbitrary readers of `value`; see the [StateFlow contract](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-state-flow/).
+
+This example deliberately updates only the flow, without changing any other Compose state:
+
+```kotlin
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
+@Composable
+fun BrokenFlowCounter() {
+    val count = remember { MutableStateFlow(0) }
+    Column {
+        CounterLabel(readCount = { count.value })
+        Button(onClick = { count.update { it + 1 } }) {
+            Text("Increment")
+        }
+    }
+}
+
+@Composable
+fun CounterLabel(readCount: () -> Int) {
+    Text("Count: ${readCount()}")
+}
+```
+
+After a click, the flow changes, but that update does not invalidate `CounterLabel`. Button interaction/ripple work is not a subscription for this label. An unrelated recomposition that actually executes the label can reveal the new value, so the problem is **no guaranteed update**, not that the UI can never change. Skipping can also keep the label from executing during a parent's recomposition. Creating a new lambda or adding `remember` does not establish a subscription.
+
+On Android, collect at the route/container boundary and pass a value to the UI component:
+
+```kotlin
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
+@Composable
+fun FlowCounterRoute() {
+    val count = remember { MutableStateFlow(0) }
+    val value by count.collectAsStateWithLifecycle()
+    CounterContent(count = value, onIncrement = { count.update { it + 1 } })
+}
+
+@Composable
+fun CounterContent(count: Int, onIncrement: () -> Unit) {
+    Column {
+        Text("Count: $count")
+        Button(onClick = onIncrement) { Text("Increment") }
+    }
+}
+```
+
+The second snippet reuses the first snippet's UI/runtime imports. The locally remembered flow keeps the demonstration self-contained; production screen state can come from a `ViewModel`. Collection writes emitted values into Compose `State`, whose read through `by` is tracked during composition. Collection is active at `STARTED` or above by default. Dependency, imports and platform guidance are in [Lifecycle-aware Collection](../coroutines-flow/lifecycle-aware-collection.md).
+
+### A lambda that reads Compose `State`
+
+Passing a lambda does not inherently prevent observation. Reuse `CounterLabel` above with a Compose state holder:
+
+```kotlin
+import androidx.compose.runtime.mutableStateOf
+
+@Composable
+fun ComposeStateCounter() {
+    val count = remember { mutableStateOf(0) }
+    val readCount = remember(count) { { count.value } }
+    Column {
+        CounterLabel(readCount = readCount)
+        Button(onClick = { count.value += 1 }) { Text("Increment") }
+    }
+}
+```
+
+Although `readCount` retains its instance, invoking it during `CounterLabel`'s composition reads Compose `State.value`. The snapshot system records that read in the active restart scope; a relevant state change invalidates that scope even when the lambda parameter has not changed. Compare `{ stateFlow.value }`, which has no such snapshot read, with `{ composeState.value }`.
+
+Where the lambda is **invoked** matters. A read in layout/draw can invalidate that phase without recomposition. A read only in a click handler does not register a composition subscription. A write from that handler can still invalidate existing observers. See [Compose phases](https://developer.android.com/develop/ui/compose/phases) and the deferred-read example in [Compose Performance](performance.md).
 
 ### What is recomposition?
 
@@ -95,6 +175,23 @@ Do not store large lists, bitmaps or full screen data in `rememberSaveable`. It 
 **Important:** neither `remember` nor `rememberSaveable` replaces `ViewModel` or persistent storage. For screen/business state, prefer `ViewModel`, `SavedStateHandle`, repository/cache/database depending on the data.
 
 **In short:** `remember` survives recomposition, `rememberSaveable` also survives recreation when the value can be saved.
+
+### `remember` and stale captures
+
+`remember { ... }` runs its calculation once for that call site's lifetime in composition unless keys change. It can retain the first extracted value or callback. Inside a composable, these readers have different behavior:
+
+```kotlin
+val composeState = remember { mutableStateOf(0) }
+val extracted = composeState.value
+
+val staleReader = remember { { extracted } }
+val keyedReader = remember(extracted) { { extracted } }
+val liveReader = remember(composeState) { { composeState.value } }
+```
+
+`staleReader` retains the initial `Int`. `keyedReader` is replaced when `extracted` changes on recomposition. `liveReader` retains the state **object** and reads its current value when invoked; whether that read is observed depends on the invocation phase. These are alternatives for comparison, not three subscriptions to keep in production.
+
+Likewise, `remember { { onSave() } }` can retain the first `onSave` parameter. Pass `onSave` directly when no wrapper is needed, or use `remember(onSave)` when an explicitly cached wrapper is justified. For a long-lived effect/callback that must receive the latest value without restarting the effect, see [`rememberUpdatedState`](side-effects.md). It keeps the latest value supplied by composition; it does not collect a flow or replace `collectAsStateWithLifecycle()`.
 
 ### Where should state live?
 
@@ -154,6 +251,16 @@ Not all state needs to be hoisted to `ViewModel`. Local UI state, such as `expan
 
 ## Stability and optimization
 
+### Stability, memoization and observation
+
+| Mechanism | What it controls | What it does not provide |
+|---|---|---|
+| Parameter stability and skipping | How parameters are compared and whether an eligible, non-invalidated composable call can be skipped | Observation of arbitrary mutable fields or lambda results |
+| Lambda memoization | Reuse of a lambda instance while its capture keys remain unchanged | A subscription to the source read by that lambda |
+| Compose `State` read tracking | Invalidation of the observing restart scope or layout/draw phase | Immutability of captured objects |
+
+The Compose compiler treats function types as stable, including lambdas with unstable captures. This is not a promise that captured data is immutable or that returned data is observable. Stable parameters may still change between calls, and a state-invalidated scope may need to run with unchanged parameters. For capture-key comparisons and version assumptions, see [Strong Skipping](performance.md#strong-skipping-and-captured-values).
+
 ### Stable parameters / `@Stable` / immutability
 
 Stability in Compose helps the compiler/runtime understand whether recomposition can be safely skipped when composable parameters have not changed.
@@ -204,13 +311,22 @@ Practical techniques:
 For example, a list scroll position can change very frequently, but the UI may only care whether the first item is visible:
 
 ```kotlin
-val showScrollToTop by remember {
+val showScrollToTop by remember(listState) {
     derivedStateOf {
         listState.firstVisibleItemIndex > 0
     }
 }
 ```
 
+The key replaces the derived state if a different `listState` is supplied; ordinary scroll updates are observed by reading the same state object inside `derivedStateOf`.
+
 Do not use `derivedStateOf` for every computed value. It adds complexity and is most useful when it prevents unnecessary invalidation from frequently changing input state.
 
 **In short:** optimize recomposition by understanding which state is read where, then reduce unnecessary invalidation and expensive work instead of blindly adding `remember` everywhere.
+
+## Related topics { data-search-exclude }
+
+- [Compose Performance](performance.md)
+- [Side Effects](side-effects.md)
+- [Lifecycle-aware Collection](../coroutines-flow/lifecycle-aware-collection.md)
+- [Compose Testing](testing.md)

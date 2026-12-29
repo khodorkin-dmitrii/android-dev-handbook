@@ -100,6 +100,10 @@ fun Timeout(onTimeout: () -> Unit) {
 }
 ```
 
+Здесь `latestOnTimeout` делегирует чтение сохранённому state holder, поэтому эффект получает последний callback, переданный последующими композициями, без перезапуска таймера. `remember { onTimeout }` вместо этого сохранил бы первоначальный callback. Используйте `rememberUpdatedState`, когда уже работающему эффекту или сохранённому callback нужно актуальное значение, а не как универсальную замену корректным ключам `remember`.
+
+Этот API не подписывается на внешние источники. `rememberUpdatedState(stateFlow.value)` получает новое значение только при повторном выполнении этой композиции, но не собирает `StateFlow`. Для Android UI state используйте `collectAsStateWithLifecycle()`, а ключи эффекта или `rememberUpdatedState` выбирайте по тому, должен ли эффект перезапускаться. См. [устаревшие захваты и наблюдение за state](state-recomposition.md) и [рекомендации по эффектам](https://developer.android.com/develop/ui/compose/side-effects#rememberupdatedstate).
+
 `LaunchedEffect(Unit)` или `LaunchedEffect(true)` означает "запустить на lifetime этого call site". Это нормально, например для collection стабильного event stream, но должно быть осознанным решением.
 
 ```kotlin
@@ -301,7 +305,7 @@ fun ScrollAnalytics(
 ```kotlin
 @Composable
 fun MessagesList(listState: LazyListState) {
-    val showScrollToTop by remember {
+    val showScrollToTop by remember(listState) {
         derivedStateOf {
             listState.firstVisibleItemIndex > 0
         }
@@ -322,7 +326,7 @@ val fullName by remember {
 }
 ```
 
-Это overhead, а не optimization.
+Это overhead, а не optimization. Если `firstName` и `lastName` - обычные параметры типа `String`, такой `remember` без ключей ещё и сохраняет первоначальные значения. Лучше вычислять `val fullName = "$firstName $lastName"` прямо во время composition. В примере со списком ключ `listState` позволяет заменить state holder, не сохраняя ссылку на старый объект.
 
 **Коротко:** `derivedStateOf` уменьшает лишнюю recomposition только когда derived result меняется реже, чем inputs.
 

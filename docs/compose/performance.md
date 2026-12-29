@@ -90,6 +90,8 @@ val sortedUsers = remember(users) {
 
 `remember` is a composition cache, not a place to hide business logic, I/O or expensive data preparation.
 
+The `users` key assumes controlled collection updates. Mutating the same ordinary list in place does not notify Compose and can leave the cached sort stale.
+
 Side effects should also not start directly from the composable body. Use `LaunchedEffect`, `produceState` or `DisposableEffect` when work must be tied to Composition.
 
 ### Frequently changing state
@@ -106,12 +108,26 @@ Modifier.offset {
 
 Use this only when profiling shows that the state read causes unnecessary composition work.
 
+The lambda must actually read Compose-observable state in that later phase. For example, `scrollOffset()` can read a captured Compose `State<Int>`. Reading `StateFlow.value` there does not subscribe layout to the flow. Deferring a read changes where observation happens; it does not make an unobserved source observable. See [lambda-based state reads](state-recomposition.md).
+
+### Strong Skipping and captured values {#strong-skipping-and-captured-values}
+
+This handbook has no Kotlin/Compose build or pinned compiler version. The following rules assume Strong Skipping is enabled, which is the default starting with Kotlin 2.0.20. Check the consuming application's compiler configuration; Kotlin 2.x uses the Compose compiler plugin aligned with the Kotlin version. See [compiler setup](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler) and [compiler options](https://kotlinlang.org/docs/compose-compiler-options.html).
+
+Strong Skipping makes restartable composables eligible for skipping even with unstable parameters. Stable parameters are compared using `equals()`, unstable ones by identity (`===`). A scope's own observed state changes can still invalidate it; unchanged parameters do not suppress that observation.
+
+Lambdas created inside composable functions are automatically memoized where the compiler applies this optimization, including lambdas with unstable captures. Captured values act as keys: stable captures use `equals()`, unstable captures use identity. This differs from ordinary `remember(keys)`, which compares **all** keys using `equals()`. Function types are stable regardless of capture stability; memoization controls instance reuse, not that classification.
+
+For example, if a lambda captures the same unstable `holder`, changing a plain `holder.count` field does not change that capture's identity. It need not create a new lambda and does not invalidate Compose. Even deliberately allocating a fresh lambda does not subscribe to the field or to `StateFlow.value`.
+
+This is a compiler optimization within composable code, not a guarantee that every lambda throughout an application is remembered. `@DontMemoize` explicitly opts a lambda out. See [Strong Skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping). Correct state observation comes first; compare the three mechanisms and examples in [State & Recomposition](state-recomposition.md).
+
 ### `derivedStateOf`
 
 `derivedStateOf` is useful when input state changes often, but the UI should update only when the derived result changes:
 
 ```kotlin
-val showScrollToTop by remember {
+val showScrollToTop by remember(listState) {
     derivedStateOf {
         listState.firstVisibleItemIndex > 0
     }

@@ -261,7 +261,7 @@ The main annotations are `@Immutable` and `@Stable`. They are contracts with the
 
 ### Are lambdas without captured variables stable in Compose?
 
-Yes. Compose treats lambda types as stable, including capturing lambdas. With strong skipping enabled, lambdas inside composables are automatically memoized using their captures as keys. Changed keys can produce a new lambda instance, so stability does not guarantee unchanged identity or skipping.
+Yes. Function types are stable, including capturing lambdas. With Strong Skipping, eligible lambdas inside composables are memoized using captures as keys: stable captures use `equals()`, unstable ones use identity; `@DontMemoize` opts out. This does not make returned data observable: `{ stateFlow.value }` does not subscribe Compose to the flow, while `{ composeState.value }` called during composition registers a snapshot read. See [State & Recomposition](../compose/state-recomposition.md) and [Strong Skipping](../compose/performance.md#strong-skipping-and-captured-values).
 
 ### What are the rendering phases in Compose?
 

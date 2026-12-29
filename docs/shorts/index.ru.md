@@ -261,7 +261,7 @@ Jetpack Compose - декларативный UI toolkit для Android. UI оп�
 
 ### Стабильны ли лямбды без захваченных переменных в Compose?
 
-Да. Compose считает типы лямбд стабильными, включая лямбды с захваченными значениями. При включённом strong skipping лямбды внутри composable автоматически мемоизируются с захваченными значениями в качестве ключей. Изменение ключей может создать новый экземпляр лямбды, поэтому стабильность не гарантирует неизменную identity или пропуск recomposition.
+Да. Function types стабильны, включая лямбды с захватами. При Strong Skipping подходящие лямбды внутри composable мемоизируются с захватами в качестве ключей: стабильные сравниваются через `equals()`, нестабильные - по идентичности; `@DontMemoize` отключает мемоизацию. Это не делает результат наблюдаемым: `{ stateFlow.value }` не подписывает Compose на поток, а `{ composeState.value }` при вызове во время composition регистрирует snapshot-чтение. См. [State & Recomposition](../compose/state-recomposition.md) и [Strong Skipping](../compose/performance.md#strong-skipping-and-captured-values).
 
 ### Какие фазы отрисовки есть в Compose?
 

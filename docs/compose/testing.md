@@ -29,6 +29,16 @@ Actions and assertions normally wait for Compose to become idle. `mainClock` con
 
 Test the behavior a user can observe: enabled state, selection, loading/error/content, and callbacks or navigation outcomes. Avoid assertions about private state or a particular composable tree shape.
 
+### State observation through lambdas
+
+For the [counter examples](state-recomposition.md), verify three separate behaviors in a Compose UI test host:
+
+- A raw `{ stateFlow.value }` reader retains its initial label after a flow-only update, without another invalidation of the label.
+- `collectAsStateWithLifecycle()` updates the label while the test's `LifecycleOwner` is at least `STARTED`; keep the collection active and synchronize with the resulting UI state.
+- A retained `{ composeState.value }` lambda invoked during composition updates the label after the Compose state changes, despite retaining the same lambda instance.
+
+Drive the source update with `runOnIdle` or an injected fake so no unrelated UI state changes along with it. Wait for Compose/collection to settle and assert semantics text rather than lambda identity or a recomposition count. For the negative case, assert the initial text only after scheduled UI work is idle; a click's ripple or another composable's recomposition is not evidence that the label subscribed. These are observation checks, not a performance benchmark.
+
 ## Semantics
 
 Semantics describe the meaning of UI nodes for accessibility, testing, and tooling. Compose tests query semantics properties, not View IDs. Many built-in components provide useful properties automatically.

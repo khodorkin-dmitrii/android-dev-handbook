@@ -90,6 +90,8 @@ val sortedUsers = remember(users) {
 
 `remember` - это composition cache, а не место для business logic, I/O или дорогой подготовки данных.
 
+Ключ `users` предполагает контролируемые обновления коллекции. Изменение той же обычной коллекции на месте не уведомляет Compose и может оставить в кэше устаревший результат сортировки.
+
 Side effects тоже не должны запускаться напрямую из composable body. Используйте `LaunchedEffect`, `produceState` или `DisposableEffect`, когда работа должна быть привязана к Composition.
 
 ### Часто меняющийся state
@@ -106,12 +108,26 @@ Modifier.offset {
 
 Используйте это только когда profiling показывает, что чтение state создаёт лишнюю composition work.
 
+Лямбда должна действительно читать наблюдаемое Compose state в этой поздней фазе. Например, `scrollOffset()` может читать захваченный Compose `State<Int>`. Чтение `StateFlow.value` в том же месте не подписывает layout на поток. Отложенное чтение меняет место наблюдения, но не делает ненаблюдаемый источник наблюдаемым. См. [чтение state через лямбды](state-recomposition.md).
+
+### Strong Skipping и захваченные значения {#strong-skipping-and-captured-values}
+
+В этом справочнике нет Kotlin/Compose-сборки и закреплённой версии компилятора. Следующие правила предполагают включённый Strong Skipping; начиная с Kotlin 2.0.20 он включён по умолчанию. Проверяйте настройки компилятора в приложении: в Kotlin 2.x версия Compose compiler plugin согласована с версией Kotlin. См. [настройку компилятора](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler) и [compiler options](https://kotlinlang.org/docs/compose-compiler-options.html).
+
+Strong Skipping позволяет пропускать restartable composable даже с нестабильными параметрами. Стабильные параметры сравниваются через `equals()`, нестабильные - по идентичности (`===`). Изменения наблюдаемого state внутри самого scope по-прежнему могут инвалидировать его; неизменные параметры не подавляют это наблюдение.
+
+Лямбды, созданные внутри composable-функций, автоматически мемоизируются там, где компилятор применяет эту оптимизацию, включая лямбды с нестабильными захватами. Захваченные значения становятся ключами: стабильные сравниваются через `equals()`, нестабильные - по идентичности. Это отличается от обычного `remember(keys)`, где **все** ключи сравниваются через `equals()`. Function types стабильны независимо от стабильности захватов; мемоизация управляет повторным использованием экземпляра, а не этой классификацией.
+
+Например, если лямбда захватывает тот же нестабильный `holder`, изменение обычного поля `holder.count` не меняет identity захвата. Оно не обязано создавать новую лямбду и не инвалидирует Compose. Даже намеренное создание свежей лямбды не подписывает UI на поле или `StateFlow.value`.
+
+Это оптимизация компилятора в composable-коде, а не гарантия сохранения всех лямбд во всём приложении. `@DontMemoize` явно отключает мемоизацию конкретной лямбды. См. [Strong Skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping). Сначала обеспечьте корректное наблюдение за state; сравнение трёх механизмов и примеры для Android UI приведены в [State & Recomposition](state-recomposition.md).
+
 ### `derivedStateOf`
 
 `derivedStateOf` полезен, когда input state меняется часто, а UI должен обновиться только при изменении derived result:
 
 ```kotlin
-val showScrollToTop by remember {
+val showScrollToTop by remember(listState) {
     derivedStateOf {
         listState.firstVisibleItemIndex > 0
     }
