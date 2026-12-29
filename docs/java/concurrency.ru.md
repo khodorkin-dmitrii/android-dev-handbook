@@ -98,9 +98,6 @@ class SharedCounter {
 `ConcurrentHashMap` поддерживает конкурентный доступ и атомарные обновления отдельного ключа, но не транзакцию над всей картой:
 
 ```java
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
-
 ConcurrentMap<String, Integer> counts = new ConcurrentHashMap<>();
 counts.put("success", 1);
 counts.putIfAbsent("failure", 0);

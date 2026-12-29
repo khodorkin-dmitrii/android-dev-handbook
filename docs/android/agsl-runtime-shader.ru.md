@@ -65,26 +65,6 @@ half4 main(float2 coordinate) {
 
 ## Использование с Jetpack Compose
 
-В примерах ниже используются следующие Compose и Android imports:
-
-```kotlin
-import android.graphics.RuntimeShader
-import android.os.Build
-import androidx.annotation.RequiresApi
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.graphics.asComposeRenderEffect
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.toArgb
-```
-
 Для генерации изображения внутри Compose `RuntimeShader` можно обернуть в `ShaderBrush` и использовать в `Canvas` или других drawing APIs.
 
 ```kotlin

@@ -54,15 +54,13 @@ UI and reactive-stack migrations are independent. Stabilize state and event cont
 Minimal RxJava 3 adapter; `LegacyApi` and `User` are application types:
 
 ```kotlin
-import kotlinx.coroutines.rx3.await
-
 class UserRepository(private val api: LegacyApi) {
     // LegacyApi.loadUser(id) returns Single<User>.
     suspend fun loadUser(id: String): User = api.loadUser(id).await()
 }
 ```
 
-`await()` suspends without blocking and disposes the subscription when the waiting coroutine is cancelled. Disposal only stops underlying work if the source supports it. The adapter does not move blocking subscription work to a background thread: preserve appropriate Rx scheduling or dispatch blocking work explicitly. Do not swallow coroutine cancellation as a normal error.
+The `await()` extension from `kotlinx.coroutines.rx3` suspends without blocking and disposes the subscription when the waiting coroutine is cancelled. Disposal only stops underlying work if the source supports it. The adapter does not move blocking subscription work to a background thread: preserve appropriate Rx scheduling or dispatch blocking work explicitly. Do not swallow coroutine cancellation as a normal error.
 
 ## References { data-search-exclude }
 

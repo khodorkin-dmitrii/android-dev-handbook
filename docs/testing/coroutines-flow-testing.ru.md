@@ -79,11 +79,6 @@ fun `repository finishes initialization`() = runTest {
 Намеренно падающий `launch` с независимым supervisor передаёт исключение своему handler. Непосредственный ребёнок `supervisorScope` тоже получает явный handler, а тесты проверяют зарегистрированное исключение. В случае `withContext` scoped-вызов передаёт ожидаемое исключение в `try/catch`. Эти handlers фиксируют сбой, а не восстанавливают упавшие корутины. Не устанавливайте `CoroutineExceptionHandler` на сам `TestScope`, чтобы скрыть ошибки. Неожиданные исключения должны приводить к падению теста. См. [документацию тестового модуля](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-test/README.md).
 
 ```kotlin
-import kotlinx.coroutines.*
-import kotlinx.coroutines.test.*
-import org.junit.Assert.*
-import org.junit.Test
-
 @OptIn(ExperimentalCoroutinesApi::class)
 class HierarchyChecks {
     @Test

@@ -34,14 +34,6 @@ Gradle - универсальный движок сборки, а AGP - плаг
 Объявляй все значения, влияющие на результат, входами задачи (`Property<T>` с `@Input`); для файлов используй `@InputFile` или `@InputFiles` и подходящую нормализацию `@PathSensitive`. Генерируемые файлы и каталоги объявляй через `@OutputFile` или `@OutputDirectory`. Например, в `build.gradle.kts`:
 
 ```kotlin
-import org.gradle.api.DefaultTask
-import org.gradle.api.file.RegularFileProperty
-import org.gradle.api.provider.Property
-import org.gradle.api.tasks.CacheableTask
-import org.gradle.api.tasks.Input
-import org.gradle.api.tasks.OutputFile
-import org.gradle.api.tasks.TaskAction
-
 @CacheableTask
 abstract class GenerateLabel : DefaultTask() {
     @get:Input abstract val label: Property<String>
@@ -242,15 +234,6 @@ AGP выбирает первый доступный fallback в этом изм
 Когда задаче нужен артефакт Android-сборки, используйте Variant API. В `androidComponents.onVariants` при необходимости выберите варианты, лениво зарегистрируйте задачу и задайте её объявленный вход через `variant.artifacts.get(...)`. Например, задача читает итоговый объединённый манифест каждого release-варианта в `app/build.gradle.kts`:
 
 ```kotlin
-import com.android.build.api.artifact.SingleArtifact
-import org.gradle.api.DefaultTask
-import org.gradle.api.file.RegularFileProperty
-import org.gradle.api.tasks.InputFile
-import org.gradle.api.tasks.OutputFile
-import org.gradle.api.tasks.PathSensitive
-import org.gradle.api.tasks.PathSensitivity
-import org.gradle.api.tasks.TaskAction
-
 abstract class InspectMergedManifest : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)

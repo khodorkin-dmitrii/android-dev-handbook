@@ -98,9 +98,6 @@ Several atomic fields do not form a transaction. Protect related state with one 
 `ConcurrentHashMap` supports concurrent access and atomic per-key updates, without a whole-map transaction:
 
 ```java
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
-
 ConcurrentMap<String, Integer> counts = new ConcurrentHashMap<>();
 counts.put("success", 1);
 counts.putIfAbsent("failure", 0);

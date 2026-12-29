@@ -34,14 +34,6 @@ Use the same command and build variant that triggered the unexpected task. `--dr
 Declare every value that affects the result as a task input (`Property<T>` with `@Input`); use `@InputFile` or `@InputFiles` and appropriate `@PathSensitive` normalization for file inputs. Declare generated files or directories with `@OutputFile` or `@OutputDirectory`. For example, in `build.gradle.kts`:
 
 ```kotlin
-import org.gradle.api.DefaultTask
-import org.gradle.api.file.RegularFileProperty
-import org.gradle.api.provider.Property
-import org.gradle.api.tasks.CacheableTask
-import org.gradle.api.tasks.Input
-import org.gradle.api.tasks.OutputFile
-import org.gradle.api.tasks.TaskAction
-
 @CacheableTask
 abstract class GenerateLabel : DefaultTask() {
     @get:Input abstract val label: Property<String>
@@ -242,15 +234,6 @@ AGP uses the first available fallback in that dimension. Choose only a library f
 Use the AGP Variant API when a task needs an Android build artifact. In `androidComponents.onVariants`, optionally select variants, register a task lazily, and set its declared input from `variant.artifacts.get(...)`. For example, a task that reads the final merged manifest of each release variant can be wired in `app/build.gradle.kts`:
 
 ```kotlin
-import com.android.build.api.artifact.SingleArtifact
-import org.gradle.api.DefaultTask
-import org.gradle.api.file.RegularFileProperty
-import org.gradle.api.tasks.InputFile
-import org.gradle.api.tasks.OutputFile
-import org.gradle.api.tasks.PathSensitive
-import org.gradle.api.tasks.PathSensitivity
-import org.gradle.api.tasks.TaskAction
-
 abstract class InspectMergedManifest : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)

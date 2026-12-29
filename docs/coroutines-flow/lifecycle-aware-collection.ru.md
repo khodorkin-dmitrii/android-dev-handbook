@@ -16,11 +16,6 @@ dependencies {
 }
 ```
 
-```kotlin
-import androidx.compose.runtime.getValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-```
-
 Для `StateFlow` текущее значение используется автоматически:
 
 ```kotlin

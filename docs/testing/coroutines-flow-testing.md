@@ -79,11 +79,6 @@ Every dispatcher shares `testScheduler`; `runCurrent()` starts the children befo
 The deliberately failing `launch` with an independent supervisor reports to its handler. A direct child of `supervisorScope` also uses an explicit handler, and the tests assert the reported exception. In the `withContext` case, the scoped call rethrows the expected exception to `try/catch`. These handlers record terminal failures; they do not recover the failed coroutines. Do not install a `CoroutineExceptionHandler` on `TestScope` itself to hide failures. Unexpected exceptions must fail the test. See the [test module documentation](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-test/README.md).
 
 ```kotlin
-import kotlinx.coroutines.*
-import kotlinx.coroutines.test.*
-import org.junit.Assert.*
-import org.junit.Test
-
 @OptIn(ExperimentalCoroutinesApi::class)
 class HierarchyChecks {
     @Test
