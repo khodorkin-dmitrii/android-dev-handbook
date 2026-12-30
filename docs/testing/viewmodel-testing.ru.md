@@ -23,9 +23,11 @@ class MainDispatcherRule(
 }
 ```
 
-Для тестов с корутинами используйте `runTest`. Все `TestDispatcher` в тесте и его зависимостях должны разделять один `TestCoroutineScheduler`, иначе управление виртуальным временем может выполнить только часть работы. Dispatchers, созданные после `Dispatchers.setMain(testDispatcher)`, могут унаследовать его scheduler; также можно явно передать `testScheduler`.
+Для тестов с корутинами используйте `runTest`. Все тестовые dispatchers сценария должны разделять один `TestCoroutineScheduler`. После замены Main на `TestDispatcher` созданные позже тестовые dispatchers/scopes без явно указанного scheduler используют scheduler Main. Созданные раньше dispatchers, включая свойства класса, инициализированные до запуска rule, сохраняют свой scheduler. Передача dispatcher из rule в `runTest` явно задаёт общий scheduler; дополнительные dispatchers могут использовать `StandardTestDispatcher(testScheduler)`.
 
-`StandardTestDispatcher` ставит новые корутины в очередь и даёт точный контроль над выполнением. `UnconfinedTestDispatcher` запускает их сразу и иногда упрощает базовые тесты, но порядок выполнения отличается от production. Если важны порядок или конкуренция, предпочитайте стандартный dispatcher.
+`StandardTestDispatcher` ставит новые корутины в очередь и даёт точный контроль над выполнением. `UnconfinedTestDispatcher(testScheduler)` сразу входит в непосредственных детей теста, но не гарантирует произвольный порядок выполнения и не исправляет гонки. Ни один из них не делает жёстко заданные IO/Default dispatchers или блокирующую работу виртуальными. См. [границы scheduler и временные сценарии](coroutines-flow-testing.md).
+
+Rule сбрасывает глобальный Main и при падении теста. `resetMain()` не отменяет незавершённую работу: завершите или отмените принадлежащие тесту jobs и очистите принадлежащий ему `ViewModelStore` до сброса Main в teardown. Не запускайте параллельно тесты, которые меняют глобальный Main.
 
 ### Настройка до создания ViewModel
 
@@ -38,7 +40,7 @@ class ProfileViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     @Test
-    fun `load profile exposes content`() = runTest {
+    fun `load profile exposes content`() = runTest(mainDispatcherRule.testDispatcher) {
         val repository = FakeProfileRepository(
             result = User("Ada"),
         )
@@ -55,7 +57,7 @@ class ProfileViewModelTest {
 }
 ```
 
-Используйте `advanceUntilIdle()`, когда по контракту нужно завершить всю запланированную работу. Если важен момент выполнения, применяйте `runCurrent()` или `advanceTimeBy()`. Постоянный вызов `advanceUntilIdle()` может скрыть API, который запускает работу, но не сообщает о её завершении. Когда вызывающей стороне нужно дождаться результата, лучше использовать suspend-функцию, возвращаемый job или наблюдаемое состояние.
+Используйте `advanceUntilIdle()` для завершения конечной foreground-работы; он прекращает продвижение времени, когда остаётся только работа `backgroundScope`. Для временных контрактов проверяйте промежуточные состояния через `advanceTimeBy()` и последующий `runCurrent()` на точных границах. См. сценарии [параллельных запросов](coroutines-flow-testing.md#parallel-requests), [timeout](coroutines-flow-testing.md#timeout-cancellation) и [retry](coroutines-flow-testing.md#retry-timing). Эти однопоточные тесты с виртуальным временем не доказывают потокобезопасность.
 
 ## Тестирование UI state
 

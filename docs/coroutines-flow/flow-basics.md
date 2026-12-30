@@ -67,12 +67,15 @@ Do not swallow `CancellationException` in broad error handling: cancellation is 
 
 ### Error handling
 
-An unhandled upstream exception completes the flow and is rethrown by the terminal operator. `catch` handles only exceptions from operators placed before it and does not catch cancellation or failures in the downstream `collect` block.
+An unhandled upstream exception completes the flow and is rethrown by the terminal operator. `catch` handles only exceptions from operators placed before it and is transparent to cancellation of the collecting job and failures in the downstream `collect` block. Explicitly rethrow `CancellationException` as well, so a manually thrown upstream cancellation signal is not mapped to a UI error while the job is still active:
 
 ```kotlin
 repository.observeUsers()
     .map(::toUiModel)
-    .catch { error -> emit(UserUiModel.Error(error)) }
+    .catch { error ->
+        if (error is CancellationException) throw error
+        emit(UserUiModel.Error(error))
+    }
     .collect(::render)
 ```
 

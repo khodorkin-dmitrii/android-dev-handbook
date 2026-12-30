@@ -101,12 +101,17 @@ repository.observeData()
         true
     }
     .map(Data::toUiState)
-    .catch { error -> emit(UiState.Error(error)) }
+    .catch { error ->
+        if (error is CancellationException) throw error
+        emit(UiState.Error(error))
+    }
 ```
 
-Порядок операторов важен: `retryWhen` должен находиться перед `catch`, потому что `catch` обрабатывает ошибку вместо её повторного выбрасывания. Оба оператора прозрачны для downstream-ошибок и cancellation.
+Порядок операторов важен: `retryWhen` должен находиться перед `catch`, потому что `catch` обрабатывает ошибку вместо её повторного выбрасывания. Оба оператора прозрачны для downstream-ошибок и отмены collecting job. Явная проверка `CancellationException` также сохраняет этот сигнал, если upstream выбрасывает его при ещё активном job.
 
 Повторяй только transient и idempotent операции. Payment или запись могут выполниться дважды без idempotency key или проверки результата.
+
+Здесь допускаются три повтора после первоначального вызова, до четырёх вызовов всего; задержки backoff равны 500, 1 000 и 2 000 мс. Отмена collecting job обходит predicate; фильтр `IOException` также отвергает `CancellationException`, выброшенный ещё активным upstream. Явно проверяйте число вызовов, интервалы, исчерпание лимита и отмену; см. [тесты временной политики retry](../testing/coroutines-flow-testing.md#retry-timing). Их политика фиксированной задержки намеренно проще этого экспоненциального backoff.
 
 `onStart` может выдать loading state перед запуском upstream. `onCompletion` наблюдает обычное завершение, ошибку или cancellation, но, в отличие от `catch`, сам по себе не обрабатывает исключение.
 

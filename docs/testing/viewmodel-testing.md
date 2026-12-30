@@ -23,9 +23,11 @@ class MainDispatcherRule(
 }
 ```
 
-Use `runTest` for coroutine-based tests. Every `TestDispatcher` used by the test and its dependencies should share the same `TestCoroutineScheduler`; otherwise advancing virtual time may run only part of the work. Dispatchers created after `Dispatchers.setMain(testDispatcher)` can inherit its scheduler, or the test can pass `testScheduler` explicitly.
+Use `runTest` for coroutine-based tests. Every test dispatcher in the scenario should share one `TestCoroutineScheduler`. After Main is replaced with a `TestDispatcher`, subsequently created test dispatchers/scopes with no explicit scheduler use Main's scheduler. Dispatchers created earlier, including class properties initialized before the rule starts, retain their own scheduler. Passing the rule's dispatcher to `runTest` makes the shared scheduler explicit; additional dispatchers can use `StandardTestDispatcher(testScheduler)`.
 
-`StandardTestDispatcher` queues newly launched coroutines and gives precise scheduling control. `UnconfinedTestDispatcher` starts them eagerly and can simplify basic tests, but its execution order differs from production. Prefer the standard dispatcher when ordering or concurrency matters.
+`StandardTestDispatcher` queues newly launched coroutines and gives precise scheduling control. `UnconfinedTestDispatcher(testScheduler)` eagerly enters top-level test children, but does not guarantee arbitrary execution order or fix races. Neither makes hardcoded IO/Default dispatchers or blocking work virtual. See [scheduler boundaries and timed scenarios](coroutines-flow-testing.md).
+
+The rule resets global Main even after a failed test. `resetMain()` does not cancel outstanding work: complete or cancel owned jobs and clear an owned `ViewModelStore` before teardown resets Main. Do not run tests that mutate global Main concurrently.
 
 ### Arrange before creating the ViewModel
 
@@ -38,7 +40,7 @@ class ProfileViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     @Test
-    fun `load profile exposes content`() = runTest {
+    fun `load profile exposes content`() = runTest(mainDispatcherRule.testDispatcher) {
         val repository = FakeProfileRepository(
             result = User("Ada"),
         )
@@ -55,7 +57,7 @@ class ProfileViewModelTest {
 }
 ```
 
-Use `advanceUntilIdle()` when the contract requires all queued work to finish. Use `runCurrent()` or `advanceTimeBy()` when the timing itself matters. Repeatedly advancing until idle can hide an API that starts work without exposing a completion signal; prefer suspending functions, returned jobs or observable state when callers need to know when work is complete.
+Use `advanceUntilIdle()` to finish finite foreground work; it stops advancing when only `backgroundScope` work remains. For timing contracts, assert intermediate states using `advanceTimeBy()` followed by `runCurrent()` at exact boundaries. See the [parallel request](coroutines-flow-testing.md#parallel-requests), [timeout](coroutines-flow-testing.md#timeout-cancellation) and [retry](coroutines-flow-testing.md#retry-timing) scenarios. These single-thread virtual-time tests do not establish thread safety.
 
 ## Testing UI state
 

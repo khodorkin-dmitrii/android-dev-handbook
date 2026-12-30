@@ -569,7 +569,7 @@ Send input actions and verify observable state transitions and effects. Test beh
 
 ### How should coroutines and Flow be tested?
 
-Use `runTest`, test dispatchers, and virtual time. This keeps tests fast and deterministic without `Thread.sleep()`.
+Use `runTest` with test dispatchers sharing one scheduler, then assert intermediate states at virtual-time boundaries using `advanceTimeBy()` and `runCurrent()`. Real IO/Default dispatchers and `Thread.sleep()` remain outside virtual time. Check timeout cleanup, retry intervals and collector cancellation; see [Coroutines & Flow Testing](../testing/coroutines-flow-testing.md). A single-thread virtual-time test does not prove thread safety.
 
 ### Why are UI tests needed?
 

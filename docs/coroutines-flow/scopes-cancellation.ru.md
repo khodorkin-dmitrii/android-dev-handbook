@@ -360,6 +360,8 @@ val config = withTimeoutOrNull(10_000) {
 
 `withTimeout()` бросает `TimeoutCancellationException`, subtype `CancellationException`. Timeout нужно сочетать с понятным error mapping и аккуратной retry policy. Не retry-те вслепую validation errors, payments или операции, которые могут создать duplicate effects.
 
+Проверяйте и успех до deadline, и отмену при его превышении: дождитесь очистки в `finally` и убедитесь, что поздний результат не публикуется. На test dispatcher deadline операции использует виртуальное время; отдельный timeout `runTest` ограничивает реальную длительность теста. См. [тесты timeout и отмены](../testing/coroutines-flow-testing.md#timeout-cancellation).
+
 ## Практические Android-правила
 
 - Выбирайте scope по lifetime владельца работы.

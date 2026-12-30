@@ -101,12 +101,17 @@ repository.observeData()
         true
     }
     .map(Data::toUiState)
-    .catch { error -> emit(UiState.Error(error)) }
+    .catch { error ->
+        if (error is CancellationException) throw error
+        emit(UiState.Error(error))
+    }
 ```
 
-Operator order matters: `retryWhen` must be before `catch`, because `catch` handles the failure instead of rethrowing it. Both operators are transparent to downstream failures and cancellation.
+Operator order matters: `retryWhen` must be before `catch`, because `catch` handles the failure instead of rethrowing it. Both operators are transparent to downstream failures and cancellation of the collecting job. The explicit `CancellationException` guard also preserves that signal if upstream throws it while the job is still active.
 
 Retry only transient, idempotent work. A payment or write can run twice unless the operation has an idempotency key or its result is verified.
+
+Here the maximum is three retries after the initial call, up to four calls in total; backoff delays are 500, 1,000 and 2,000 ms. Cancellation of the collecting job bypasses the predicate; the `IOException` filter also rejects a `CancellationException` thrown by an otherwise active upstream. Test retry count, intervals, exhaustion and cancellation explicitly; see [retry timing tests](../testing/coroutines-flow-testing.md#retry-timing). Their fixed-delay policy is intentionally simpler than this exponential backoff.
 
 `onStart` can emit a loading state before upstream begins. `onCompletion` observes normal completion, failure, or cancellation; unlike `catch`, it does not handle an exception by itself.
 

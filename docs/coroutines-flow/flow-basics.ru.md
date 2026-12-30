@@ -67,12 +67,15 @@ Collection подчиняется structured concurrency. Отмена collectin
 
 ### Обработка ошибок
 
-Необработанное upstream-исключение завершает Flow и выбрасывается терминальным оператором. `catch` обрабатывает только исключения из расположенных перед ним операторов и не перехватывает cancellation или ошибки downstream-блока `collect`.
+Необработанное upstream-исключение завершает Flow и выбрасывается терминальным оператором. `catch` обрабатывает только исключения из расположенных перед ним операторов и прозрачен для отмены collecting job и ошибок downstream-блока `collect`. Также явно пробрасывайте `CancellationException`, чтобы вручную выброшенный upstream-сигнал отмены не превращался в UI-ошибку при ещё активном job:
 
 ```kotlin
 repository.observeUsers()
     .map(::toUiModel)
-    .catch { error -> emit(UserUiModel.Error(error)) }
+    .catch { error ->
+        if (error is CancellationException) throw error
+        emit(UserUiModel.Error(error))
+    }
     .collect(::render)
 ```
 

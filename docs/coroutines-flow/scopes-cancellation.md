@@ -360,6 +360,8 @@ val config = withTimeoutOrNull(10_000) {
 
 `withTimeout()` throws `TimeoutCancellationException`, a subtype of `CancellationException`. Timeout should be combined with clear error mapping and a careful retry policy. Do not blindly retry validation errors, payments, or operations that may create duplicate effects.
 
+Verify both success before the deadline and cancellation after it: wait for `finally` cleanup and check that no late result is published. On a test dispatcher, this operation deadline uses virtual time; the separate `runTest` timeout guards real test duration. See [timeout and cancellation tests](../testing/coroutines-flow-testing.md#timeout-cancellation).
+
 ## Practical Android rules
 
 - Choose the scope by the lifetime of the work owner.

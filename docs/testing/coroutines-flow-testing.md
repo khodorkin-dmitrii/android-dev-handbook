@@ -2,13 +2,30 @@
 
 Coroutine tests should control execution order, virtual time and completion. Flow tests additionally need an explicit collection strategy because a stream may be cold, hot, finite or never-ending.
 
+Merely wrapping code in `runTest` does not test timing. Arrange a controllable source, advance to meaningful boundaries, and assert intermediate state, cancellation and cleanup.
+
 ## Testing coroutines
+
+### Dependencies and API version
+
+This documentation repository has no Kotlin build or pinned coroutine dependency. The examples below use kotlinx.coroutines **1.10.2** semantics and JUnit 4. Keep core and test versions aligned in the consuming JVM test module:
+
+```kotlin
+dependencies {
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    testImplementation("junit:junit:4.13.2")
+}
+```
+
+The snippets omit routine imports: coroutine APIs come from `kotlinx.coroutines`, scheduler APIs from `kotlinx.coroutines.test`, Flow APIs from `kotlinx.coroutines.flow`, `Test` from `org.junit`, assertions from `org.junit.Assert`, and `IOException` from `java.io`. Place test methods in a JUnit test class. Scheduling helpers and `currentTime` require `ExperimentalCoroutinesApi` opt-in; the `debounce` example also requires `FlowPreview`. See the [1.10.2 test module guide](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-test/README.md).
 
 ### `runTest` and virtual time
 
-`runTest` is the main entry point from `kotlinx-coroutines-test`. It creates a `TestScope`, uses a `TestDispatcher`, skips delays controlled by its scheduler and waits for child coroutines before returning.
+`runTest` is the main entry point from `kotlinx-coroutines-test`. It creates a `TestScope`, uses a `TestDispatcher` (`StandardTestDispatcher` by default), skips delays controlled by its scheduler and waits for ordinary child coroutines before returning.
 
 ```kotlin
+@OptIn(ExperimentalCoroutinesApi::class)
 @Test
 fun `timer completes after one second`() = runTest {
     var completed = false
@@ -32,47 +49,254 @@ fun `timer completes after one second`() = runTest {
 
 - `runCurrent()` - run tasks scheduled for the current virtual time;
 - `advanceTimeBy(duration)` - move virtual time by a specific amount;
-- `advanceUntilIdle()` - run scheduled work until no tasks remain.
+- `advanceUntilIdle()` - run available work, advancing time until no foreground work remains; it stops when only `backgroundScope` work is left;
+- `currentTime` - the scheduler's virtual time in milliseconds, not elapsed wall-clock time.
 
 Use the narrowest operation that expresses the expectation. Calling `advanceUntilIdle()` everywhere can hide which step should complete the work.
 
-`runTest` controls virtual time only for coroutines using its `TestCoroutineScheduler`. Work on real dispatchers or threads remains outside virtual time and can make tests slow or flaky. A custom scope can share a test dispatcher, but its lifetime still needs explicit management.
+`runTest` controls virtual time only for coroutines using its `TestCoroutineScheduler`. Switching to hardcoded `Dispatchers.IO` or `Dispatchers.Default` does not make their delays virtual. `Thread.sleep()` and blocking I/O are not skipped either. A custom scope can share a test dispatcher, but its lifetime still needs explicit management.
+
+These boundary rules describe the modern `TestScope` APIs in 1.10.2, not the deprecated `TestCoroutineScope` behavior. See [advanceTimeBy](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/advance-time-by.html) and the [versioned scheduler implementation](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-test/common/src/TestCoroutineScheduler.kt).
 
 ### Test dispatchers and one scheduler
 
 The two common dispatchers have different scheduling behavior:
 
 - `StandardTestDispatcher` queues new coroutines and gives the test explicit control. It is a good default and exposes ordering assumptions.
-- `UnconfinedTestDispatcher` starts new coroutines eagerly until their first suspension. It can simplify basic collection tests, but does not reproduce production ordering.
+- `UnconfinedTestDispatcher` eagerly enters top-level `launch` / `async` children of `runTest` until suspension. It does not guarantee a chosen order for arbitrary queued or nested coroutines and is not a general fix for races.
 
-All `TestDispatcher` instances in one test should share the same scheduler:
+All test dispatchers in one scenario should share one scheduler. The parallel-request example below injects `StandardTestDispatcher(testScheduler)`. If eager collection is useful, use `UnconfinedTestDispatcher(testScheduler)` with the same scheduler. See the [dispatcher contracts](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-test/common/src/TestCoroutineDispatchers.kt).
 
-```kotlin
-@Test
-fun `repository finishes initialization`() = runTest {
-    val ioDispatcher = StandardTestDispatcher(testScheduler)
-    val repository = UserRepository(ioDispatcher)
-
-    repository.initialize()
-    advanceUntilIdle()
-
-    assertTrue(repository.isInitialized)
-}
-```
-
-Inject dispatchers or a dispatcher provider instead of hardcoding `Dispatchers.IO` or `Dispatchers.Default`. For local tests of code using `Dispatchers.Main`, replace Main with a `TestDispatcher` and reset it after the test. See [ViewModel Testing](viewmodel-testing.md) for a reusable JUnit rule.
+Inject dispatchers or an owner-managed scope instead of hiding real dispatchers inside the component. For local tests using Main, call `Dispatchers.setMain(testDispatcher)` before constructing the component; subsequently created `runTest` scopes and test dispatchers with no explicit scheduler use Main's scheduler. Already-created dispatchers keep theirs. Always finish owned work and call `Dispatchers.resetMain()` in teardown. See [ViewModel Testing](viewmodel-testing.md) for the JUnit rule.
 
 If callers must know when launched work finishes, prefer a suspending API or return a completion handle. A test that can only guess when background work is done often exposes an unclear production API.
 
+### Two concurrent requests {#parallel-requests}
+
+The injected dispatcher keeps the fake requests on the test scheduler. Both start at time zero and suspend for 100 and 300 ms. Assert before the first completion, after it, and after both requests; `advanceTimeBy` leaves exact-boundary tasks for `runCurrent()`.
+
+```kotlin
+private class TimedApi(private val dispatcher: CoroutineDispatcher) {
+    suspend fun fetch(value: String, millis: Long): String = withContext(dispatcher) {
+        delay(millis)
+        value
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@Test
+fun parallelRequestsExposeIntermediateResults() = runTest {
+    val api = TimedApi(StandardTestDispatcher(testScheduler))
+    val completed = mutableListOf<String>()
+    val result = async {
+        val first = async { api.fetch("first", 100).also { completed += it } }
+        val second = async { api.fetch("second", 300).also { completed += it } }
+        first.await() to second.await()
+    }
+
+    assertEquals(emptyList<String>(), completed)
+    runCurrent()
+    advanceTimeBy(99)
+    assertTrue(completed.isEmpty())
+    assertFalse(result.isCompleted)
+
+    advanceTimeBy(1)
+    assertEquals(100L, currentTime)
+    assertTrue(completed.isEmpty())
+    runCurrent()
+    assertEquals(listOf("first"), completed)
+    assertFalse(result.isCompleted)
+
+    advanceTimeBy(200)
+    assertEquals(listOf("first"), completed)
+    runCurrent()
+    assertEquals(listOf("first", "second"), completed)
+    assertEquals("first" to "second", result.await())
+    assertEquals(300L, currentTime)
+}
+```
+
+With only these delays and concurrent starts, total virtual time is 300 ms, not 400 ms. The fake isolates scheduling and orchestration; it does not test real network behavior, blocking I/O or dispatcher performance. The default test dispatcher executes on a single thread. These assertions check the shown interleaving, not thread safety or every possible cross-thread race.
+
 ### Failure and cancellation
 
-Test failures as observable results: a returned error, thrown exception or error state. Use `assertFailsWith` for an exception contract and avoid catching exceptions only to make the test pass.
+Test failures as observable results: a returned error, thrown exception or error state. Assert the expected exception explicitly rather than catching errors only to make the test pass.
 
 For cancellation-sensitive code, cancel the job and verify the relevant cleanup or absence of later output. The code under test must cooperate with cancellation; CPU-heavy loops need suspension points or explicit checks such as `ensureActive()`.
 
+### Timeout, cancellation and cleanup {#timeout-cancellation}
+
+An operation timeout such as `withTimeoutOrNull(200)` uses virtual time on a test dispatcher. It returns `null` on its own timeout; `withTimeout` instead throws `TimeoutCancellationException`. External cancellation still propagates. Neither forcibly interrupts arbitrary blocking code.
+
+The success case finishes at 100 ms before the 200 ms deadline. The slow case would publish at 300 ms, but is cancelled at 200 ms. Distinct boundaries avoid relying on an ordering tie between completion and timeout. Wait for completion before checking `finally`, then advance beyond the original finish time to detect a late publication:
+
+```kotlin
+private class FakeResource : AutoCloseable {
+    var closed = false
+        private set
+
+    override fun close() { closed = true }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@Test
+fun requestFinishesBeforeDeadline() = runTest {
+    val resource = FakeResource()
+    val result = async {
+        withTimeoutOrNull(200) {
+            try {
+                delay(100)
+                "OK"
+            } finally {
+                resource.close()
+            }
+        }
+    }
+
+    runCurrent()
+    advanceTimeBy(100)
+    assertFalse(result.isCompleted)
+    assertFalse(resource.closed)
+    runCurrent()
+    assertEquals("OK", result.await())
+    assertTrue(resource.closed)
+    assertEquals(100L, currentTime)
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@Test
+fun timeoutCancelsOperationAndPreventsLateResult() = runTest {
+    val published = mutableListOf<String>()
+    val resource = FakeResource()
+    lateinit var operation: Job
+    val result = async {
+        withTimeoutOrNull(200) {
+            operation = currentCoroutineContext().job
+            try {
+                delay(300)
+                published += "late"
+                "late"
+            } finally {
+                resource.close()
+            }
+        }
+    }
+
+    runCurrent()
+    advanceTimeBy(200)
+    assertFalse(resource.closed)
+    runCurrent()
+    assertNull(result.await())
+    assertTrue(operation.isCancelled)
+    assertTrue(resource.closed)
+    advanceTimeBy(200)
+    runCurrent()
+    assertTrue(published.isEmpty())
+}
+```
+
+The separate `runTest(timeout = ...)` guard is a real-time limit for the test body, 60 seconds by default in 1.10.2. It protects the test runner; increasing it does not change a business deadline or make blocking work virtual. Cancellation remains cooperative, so this guard cannot forcibly stop non-cooperative code. See [runTest](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html).
+
+### Retry attempts and intervals {#retry-timing}
+
+This fake fails immediately for the configured number of calls. Its clock reads `currentTime`. The Flow retries only `IOException`, at most twice after the initial attempt, with fixed 200 ms backoff. Three total attempts therefore start at 0, 200 and 400 ms. `attempt` in `retryWhen` is zero-based; it is not the total call count.
+
+```kotlin
+private class FlakySource(
+    private val failures: Int,
+    private val now: () -> Long,
+    val error: Exception = IOException("expected"),
+) {
+    val callTimes = mutableListOf<Long>()
+
+    suspend fun fetch(): String {
+        callTimes += now()
+        if (callTimes.size <= failures) throw error
+        return "OK"
+    }
+}
+
+private fun retrying(source: FlakySource): Flow<String> =
+    flow { emit(source.fetch()) }.retryWhen { cause, attempt ->
+        if (cause !is IOException || attempt >= 2) return@retryWhen false
+        delay(200)
+        true
+    }
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@Test
+fun retrySucceedsAtExpectedIntervals() = runTest {
+    val source = FlakySource(failures = 2, now = { currentTime })
+    val result = async { retrying(source).single() }
+    runCurrent()
+    assertEquals(listOf(0L), source.callTimes)
+
+    advanceTimeBy(200)
+    assertEquals(listOf(0L), source.callTimes)
+    runCurrent()
+    assertEquals(listOf(0L, 200L), source.callTimes)
+    assertFalse(result.isCompleted)
+
+    advanceTimeBy(200)
+    runCurrent()
+    assertEquals("OK", result.await())
+    assertEquals(listOf(0L, 200L, 400L), source.callTimes)
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@Test
+fun retryStopsAtAttemptLimit() = runTest {
+    val source = FlakySource(failures = Int.MAX_VALUE, now = { currentTime })
+    val failure = async {
+        try {
+            retrying(source).single()
+            null
+        } catch (error: IOException) {
+            error
+        }
+    }
+    advanceUntilIdle()
+    assertSame(source.error, failure.await())
+    assertEquals(listOf(0L, 200L, 400L), source.callTimes)
+    assertEquals(400L, currentTime)
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@Test
+fun cancellationDuringBackoffStopsFurtherAttempts() = runTest {
+    val source = FlakySource(failures = Int.MAX_VALUE, now = { currentTime })
+    val task = launch { retrying(source).collect() }
+    runCurrent()
+    advanceTimeBy(100)
+    task.cancelAndJoin()
+    advanceTimeBy(1_000)
+    runCurrent()
+    assertTrue(task.isCancelled)
+    assertEquals(listOf(0L), source.callTimes)
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@Test
+fun cancellationExceptionIsNotRetried() = runTest {
+    val source = FlakySource(
+        failures = Int.MAX_VALUE,
+        now = { currentTime },
+        error = CancellationException("expected"),
+    )
+    val task = launch { retrying(source).collect() }
+    task.join()
+    assertTrue(task.isCancelled)
+    assertEquals(listOf(0L), source.callTimes)
+}
+```
+
+The exhaustion test catches only the expected `IOException` inside the result-producing coroutine and asserts the same failure. Cancellation is neither converted into success nor retried: one test cancels during backoff, and another checks that the policy rejects an explicitly thrown `CancellationException`. Cancellation of the collecting job bypasses the retry predicate, but in 1.10.2 an exception thrown by an otherwise active upstream can reach it, even if its type is `CancellationException`. Keep the predicate limited to retryable failures rather than returning `true` for every exception; see the [versioned error-operator implementation](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-core/common/src/flow/operators/Errors.kt).
+
+Fixed delays make the policy deterministic; if production uses jitter, inject a controlled source of jitter. Retry only work whose repetition is safe. See [Flow retry semantics](../coroutines-flow/flow-operators.md) and [retryWhen](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/retry-when.html).
+
 ### Deterministic Job hierarchy checks
 
-These JUnit 4 tests cover the hierarchies in [Coroutine Scopes & Cancellation](../coroutines-flow/scopes-cancellation.md). Use matching `kotlinx-coroutines-core` and `kotlinx-coroutines-test` versions and JUnit 4.13.2 in test dependencies. This documentation repository has no Kotlin build or pinned coroutine version; the examples target kotlinx.coroutines 1.10.2 APIs.
+These JUnit 4 tests cover the hierarchies in [Coroutine Scopes & Cancellation](../coroutines-flow/scopes-cancellation.md), using the dependencies and opt-ins above.
 
 Every dispatcher shares `testScheduler`; `runCurrent()` starts the children before assertions or failure signals. `awaitCancellation()` keeps a task alive without real-time delays. Independent jobs and tasks are cancelled and joined in `finally`, even if an assertion fails.
 
@@ -248,7 +472,7 @@ Use `first()` when only the first matching value is part of the contract. Use `s
 
 ### Hot and never-ending flows
 
-For `StateFlow`, `SharedFlow` and other long-running streams, use Turbine or launch a collector that the test cancels. Turbine makes subscription, assertions and cleanup explicit:
+For `StateFlow`, `SharedFlow` and other long-running streams, use Turbine or launch a collector that the test cancels. Turbine's `test` extension comes from `app.cash.turbine` and requires the separate `app.cash.turbine:turbine` test dependency. It makes subscription, assertions and cleanup explicit:
 
 ```kotlin
 @Test
@@ -271,37 +495,76 @@ fun `state exposes loaded items`() = runTest {
 
 Subscribe before triggering a `SharedFlow` with `replay = 0`, because it does not retain values for future subscribers. `StateFlow` always exposes its current value, suppresses updates equal to the current value and conflates rapid updates, so collectors are not guaranteed to observe every intermediate assignment.
 
-When manual collection must continue for the whole test, launch it in `backgroundScope`. `runTest` cancels that scope at the end, preventing an infinite collector from blocking completion:
+### A long-lived collector and explicit cleanup {#background-collector}
+
+Ordinary children must complete before `runTest` returns; an infinite collector can prevent that. `backgroundScope` shares the test scheduler and is automatically cancelled when the test finishes. `runCurrent()` and `advanceTimeBy()` run its tasks normally, but `advanceUntilIdle()` stops when only background work remains. It does not mean every background task has finished. See [backgroundScope](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-test-scope/background-scope.html).
+
+This test starts the subscription explicitly before publishing. Value `0` is lost because `replay = 0` and no subscriber exists yet. After cancellation, value `3` is also not retained:
 
 ```kotlin
-val values = mutableListOf<Int>()
-backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-    repository.scores.toList(values)
+@OptIn(ExperimentalCoroutinesApi::class)
+@Test
+fun collectorSubscribesBeforeEventsAndCleansUp() = runTest {
+    val events = MutableSharedFlow<Int>(replay = 0)
+    val received = mutableListOf<Int>()
+    var cleanedUp = false
+    events.emit(0)
+
+    val collector = backgroundScope.launch(StandardTestDispatcher(testScheduler)) {
+        try {
+            events.collect { received += it }
+        } finally {
+            cleanedUp = true
+        }
+    }
+    assertEquals(0, events.subscriptionCount.value)
+    runCurrent()
+    assertEquals(1, events.subscriptionCount.value)
+    events.emit(1)
+    events.emit(2)
+    runCurrent()
+    assertEquals(listOf(1, 2), received)
+
+    collector.cancelAndJoin()
+    assertTrue(cleanedUp)
+    assertEquals(0, events.subscriptionCount.value)
+    events.emit(3)
+    runCurrent()
+    assertEquals(listOf(1, 2), received)
 }
 ```
+
+Automatic end-of-test cancellation is useful for a test-owned collector. To assert cleanup during the test, cancel and join first, as above. Inject `backgroundScope` as an external owner only when that longer lifetime matches the production contract; do not use it to hide a production lifecycle leak. See the [SharedFlow contract](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-shared-flow/).
 
 For a `StateFlow` created with `stateIn(WhileSubscribed(...))`, keep an active collector while asserting `.value`; otherwise the upstream may never start.
 
 ### Time-based operators
 
-Test `debounce`, `timeout`, retry delays and similar operators with virtual time, not real waiting:
+Test `debounce`, timeout and retry delays with virtual time, not real waiting. Here the collector is active before either input; the test checks silence just before the 400 ms output boundary and output after running tasks on that boundary:
 
 ```kotlin
+@OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 @Test
-fun `debounce emits latest value`() = runTest {
+fun debounceEmitsOnlyLatestValueAtBoundary() = runTest {
     val input = MutableSharedFlow<String>()
-
-    input.debounce(300).test {
-        input.emit("a")
-        advanceTimeBy(100)
-        input.emit("ab")
-
-        advanceTimeBy(300)
-        runCurrent()
-
-        assertEquals("ab", awaitItem())
-        cancelAndIgnoreRemainingEvents()
+    val received = mutableListOf<String>()
+    val collector = backgroundScope.launch {
+        input.debounce(300).collect { received += it }
     }
+    runCurrent()
+    assertEquals(1, input.subscriptionCount.value)
+    input.emit("a")
+    advanceTimeBy(100)
+    input.emit("ab")
+    runCurrent()
+    advanceTimeBy(299)
+    assertTrue(received.isEmpty())
+    advanceTimeBy(1)
+    assertTrue(received.isEmpty())
+    runCurrent()
+    assertEquals(400L, currentTime)
+    assertEquals(listOf("ab"), received)
+    collector.cancelAndJoin()
 }
 ```
 

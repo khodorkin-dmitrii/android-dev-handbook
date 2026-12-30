@@ -569,7 +569,7 @@ Fakes часто дают более понятные и устойчивые т
 
 ### Как тестировать coroutines и Flow?
 
-Используют `runTest`, test dispatchers и виртуальное время. Это делает тесты быстрыми и детерминированными без `Thread.sleep()`.
+Используйте `runTest` с тестовыми dispatchers на одном scheduler, затем проверяйте промежуточные состояния на границах виртуального времени через `advanceTimeBy()` и `runCurrent()`. Реальные IO/Default dispatchers и `Thread.sleep()` остаются вне виртуального времени. Проверяйте очистку после timeout, интервалы retry и отмену collector; см. [Тестирование Coroutines и Flow](../testing/coroutines-flow-testing.md). Однопоточный тест с виртуальным временем не доказывает потокобезопасность.
 
 ### Зачем нужны UI tests?
 
